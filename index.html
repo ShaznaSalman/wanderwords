@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wanderwords: learn a language, one flight at a time</title>
+<meta name="description" content="Learn 23 languages from around the world: Hindi, Tamil, Sinhala, Bengali, Mandarin, Arabic, Spanish, French and more. Each lesson is a stop on a route, and your passport collects the stamps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=IBM+Plex+Mono:wght@400;600;700&family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+KR:wght@500;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#12494f">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#/">Wanderwords</a>
+  <nav id="nav" aria-label="Main"><a href="#/" data-v="board">Languages</a><a href="#/passport" data-v="passport">Passport</a><a href="#/settings" data-v="settings">Settings</a></nav>
+  <div class="hud" id="hud"></div>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.5"/></filter></svg>
+<main id="main"></main>
+<footer class="bottom">Wanderwords · a made-up airline for curious learners · your progress is saved on this device</footer>
+<!-- content: the built-in course (also the database seed and the offline copy) -->
+<script src="js/content/data.js"></script>
+<script src="js/content/langs-more.js"></script>
+<script src="js/content/stops-more.js"></script>
+<script src="js/content/extras.js"></script>
+<!-- domain: the app's rules, no screen and no storage -->
+<script src="js/domain/util.js"></script>
+<script src="js/domain/course.js"></script>
+<script src="js/domain/progress.js"></script>
+<script src="js/domain/answers.js"></script>
+<script src="js/domain/achievements.js"></script>
+<!-- services: this browser's storage, the database, audio -->
+<script src="js/config.js"></script>
+<script src="js/vendor/supabase-2.120.0.js"></script>
+<script src="js/services/local-store.js"></script>
+<script src="js/services/api.js"></script>
+<script src="js/services/content-repo.js"></script>
+<script src="js/services/progress-sync.js"></script>
+<script src="js/services/audio.js"></script>
+<script src="js/services/pwa.js"></script>
+<!-- ui: the screens -->
+<script src="js/ui/dom.js"></script>
+<script src="js/ui/router.js"></script>
+<script src="js/ui/people.js"></script>
+<script src="js/ui/flora.js"></script>
+<script src="js/ui/hud.js"></script>
+<script src="js/ui/signin.js"></script>
+<script src="js/ui/views/stamp.js"></script>
+<script src="js/ui/views/board.js"></script>
+<script src="js/ui/views/route.js"></script>
+<script src="js/ui/views/lesson.js"></script>
+<script src="js/ui/views/phrasebook.js"></script>
+<script src="js/ui/views/conversations.js"></script>
+<script src="js/ui/views/sounds.js"></script>
+<script src="js/ui/views/worldmap.js"></script>
+<script src="js/ui/views/passport.js"></script>
+<script src="js/ui/views/settings.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
