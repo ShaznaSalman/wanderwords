@@ -1,0 +1,81 @@
+/* Wanderwords — folk portraits, big flowers and patterned cloth */
+:root {
+  --night: #12494f; --night2: #1c5f64; --amber: #f3a632; --amber2: #ffd48a; --coral: #e4523f; --pink: #f9cfc9; --plum: #7d2f55;
+  --paper: #fff1dd; --paper2: #f8dfc0; --card: #fffaf1; --ink-text: #2b2233; --muted: #6f5f66; --line: #ecd3b3;
+  --good: #23735a; --bad: #c0392b; --ink: #c8402f;
+  --serif: 'Caprasimo', Georgia, serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --sans: 'Figtree', 'Noto Sans JP', 'Noto Sans KR', system-ui, sans-serif;
+  --r: 22px; --shadow: none;
+  --cloth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='14'%3E%3Crect width='72' height='14' fill='%23f3a632'/%3E%3Cpath d='M0 14L12 0L24 14ZM48 14L60 0L72 14Z' fill='%23e4523f'/%3E%3Cpath d='M24 14L36 0L48 14Z' fill='%237d2f55'/%3E%3Cpath d='M7 14L12 8L17 14ZM55 14L60 8L65 14ZM31 14L36 8L41 14Z' fill='%23fff1da'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; scrollbar-gutter: stable }
+body { margin: 0; font: 500 16px/1.5 var(--sans); color: var(--ink-text); background: var(--paper); min-height: 100vh; display: flex; flex-direction: column }
+a { color: inherit } svg { display: block }
+button, input, select { font: inherit; color: inherit }
+kbd { font: 700 11px var(--mono); padding: 1px 6px; border-radius: 5px; border: 1px solid var(--line); background: #fff }
+:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px }
+
+/* ---------- header ---------- */
+.top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 12px 32px 24px; color: #fff1da; background: var(--cloth) bottom left / 72px 12px repeat-x, var(--night) }
+.logo { font: 400 25px var(--serif); text-decoration: none; color: #ffd48a }
+#nav { display: flex; gap: 4px }
+#nav a { text-decoration: none; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 15px }
+#nav a:hover { background: var(--night2) }
+#nav a.on { color: var(--ink-text); background: var(--amber) }
+.hud { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13.5px }
+.hudpill, .hudlang { padding: 6px 12px; border-radius: 999px; background: var(--night2); white-space: nowrap; text-decoration: none; display: flex; align-items: center; gap: 8px }
+.hudpill b { color: var(--amber2) }
+.tag { font: 700 11px var(--mono); padding: 2px 6px; border-radius: 4px; background: var(--ink); color: #fff }
+.hudgoal { position: relative; overflow: hidden; padding: 6px 12px; border-radius: 999px; background: var(--night2); white-space: nowrap; isolation: isolate }
+.hudgoal i { position: absolute; inset: 0 auto 0 0; background: var(--coral); transition: width .6s; z-index: -1 }
+.hudgoal b { margin-right: 4px }
+.hudme { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; background: var(--pink); flex: none; border: 3px solid var(--amber) } .hudme .person { width: 100%; height: 100% }
+.person { width: 100%; height: 100% } .flora { width: 100%; height: auto; overflow: visible }
+.garden { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit } .garden i { position: absolute; transform: rotate(var(--r)) }
+
+main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 34px 32px 60px }
+.bottom { text-align: center; font-size: 12px; color: var(--muted); padding: 18px }
+.view { animation: rise .35s ease both }
+@keyframes rise { from { opacity: 0; transform: translateY(8px) } }
+
+/* ---------- shared bits ---------- */
+.kicker { font: 700 12px var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--ink); margin: 0 0 6px }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0 0 10px }
+h1 { font-size: 46px; letter-spacing: -1px } h1 em { color: var(--ink); font-style: italic }
+.lede { color: var(--muted); font-size: 17px; max-width: 560px }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 28px }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap } .row.c { justify-content: center }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 999px; border: 0; cursor: pointer; text-decoration: none;
+  background: var(--night); color: #fff; font-weight: 700; font-size: 15px; transition: transform .12s, box-shadow .12s; box-shadow: 0 3px 0 #000 }
+.btn:hover { transform: translateY(-1px) } .btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #000 }
+.btn.big { padding: 14px 28px; font-size: 17px; background: var(--ink); box-shadow: 0 4px 0 color-mix(in srgb, var(--ink), #000 40%) }
+.btn.ghost { background: transparent; color: var(--ink-text); border: 2px solid var(--ink-text); box-shadow: none }
+.btn.warn { background: var(--amber); color: var(--night); box-shadow: 0 3px 0 #b97a14 }
+.btn.danger { background: var(--bad); box-shadow: 0 3px 0 #7d241f }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none }
+.link { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; margin-top: 12px }
+.empty { text-align: center; color: var(--muted) } section.empty { max-width: 560px; margin: 40px auto; color: inherit }
+.note { background: #fff6dc; border: 1px dashed #e3c17a; border-radius: 10px; padding: 10px 14px; font-size: 14px; max-width: 520px; margin: 16px auto 0; text-align: left }
+.small { font-size: 13px; color: var(--muted) }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: var(--night); color: #fff; padding: 12px 20px; border-radius: 12px; z-index: 99; box-shadow: 0 10px 30px rgba(0,0,0,.3); animation: rise .25s }
+.toast.out { opacity: 0; transition: opacity .4s }
+.say { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line); background: #fff; cursor: pointer; font-size: 18px; display: inline-grid; place-items: center; flex: none }
+.say:hover { border-color: var(--ink) } .say.big { width: 58px; height: 58px; font-size: 24px } .say.huge { width: 96px; height: 96px; font-size: 40px; background: var(--ink); border-color: var(--ink) }
+
+/* ---------- home: the crowd, and a portrait for every language ---------- */
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; min-height: 420px; margin-bottom: 34px; border-radius: 32px; background: var(--night); color: #fff1da; overflow: hidden }
+.herotext { position: relative; z-index: 2; padding: 46px 0 40px 48px; align-self: center } .herotext h1 { font-size: 54px; letter-spacing: 0; line-height: 1.06; text-wrap: balance }
+.herotext .lede { color: #f7dfc2; margin: 14px 0 24px }
+.herostats { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 26px 0 0 } .herostats b { font: 400 24px var(--serif); color: var(--amber2) }
+.btn.sun { background: var(--amber); color: var(--ink-text); box-shadow: 0 4px 0 #b36f10 } .btn.clear { background: none; box-shadow: inset 0 0 0 2px #fff1da; color: #fff1da } .btn.sm { padding: 8px 15px; font-size: 14px }
+.crowd { position: relative; align-self: stretch; min-height: 380px } .crowd div { position: absolute; left: 0; right: 0; display: flex; justify-content: center }
+.crowd .person { flex: none; height: auto; margin: 0 -2.4% } .crowd .r0 { bottom: 146px } .crowd .r0 .person { width: 24% } .crowd .r1 { bottom: -8px } .crowd .r1 .person { width: 21.5%; margin: 0 -2.5% }
+.crowd .hedge { bottom: 92px; align-items: end } .hedge .flora { flex: none; width: 13%; margin: 0 -2.4% } .hedge .flora:nth-child(even) { transform: translateY(10px) }
+.lands { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 18px }
+.land { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; text-decoration: none; background: var(--card); transition: transform .18s }
+.land:hover { transform: translateY(-5px) } .land:hover .person { transform: scale(1.05) }
+.land .pic { position: relative; display: block; height: 190px; background: var(--bg); padding-top: 10px; overflow: hidden } .land .person { transition: transform .2s; transform-origin: bottom }
+.land em { position: absolute; left: 10px; top: 10px; font: 700 12px var(--sans); background: var(--ink-text); color: #fff; border-radius: 20px; padding: 3px 10px }
+.land .who { padding: 12px 16px 16px; display: block; border-top: 6px solid var(--ink) } .land b { font: 400 21px/1.15 var(--serif); display: block } .land i { font-style: normal; font-weight: 700; display: block; font-size: 15px; color: var(--ink) } .land small { display: block; font-size: 13.5px; color: var(--muted) } .land .due { color: var(--bad); font-weight: 700 }
+
