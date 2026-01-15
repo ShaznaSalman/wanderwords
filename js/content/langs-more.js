@@ -1402,3 +1402,59 @@ I'm fine, thank you. = Nzuri,/asante.
 Sorry, I don't understand. = Samahani,/sielewi.
 `);
 
+/* ======================= tips ======================= */
+Object.assign(NOTES, {
+  'hi:yesterday': 'कल (kal) means both yesterday and tomorrow. The verb tense tells you which one!',
+  'hi:tomorrow': 'कल (kal) means both tomorrow and yesterday. The verb tense tells you which one!',
+  'ur:yesterday': 'کل (kal) means both yesterday and tomorrow, just like in Hindi.',
+  'hi:Hello': 'Namaste works any time of day, for hello and often goodbye too. Press your palms together as you say it.',
+  'ur:Hello': 'The reply is وعلیکم السلام (wa alaikum assalaam).',
+  'bn:Hello': 'In Bangladesh many people say আসসালামু আলাইকুম (assalamu alaikum) instead.',
+  'bn:water': 'In Bangladesh water is usually পানি (pani); in West Bengal it is জল (jol).',
+  'ta:Hello': 'Vanakkam is used for hello and goodbye, all day long.',
+  'si:Hello': 'Ayubowan means "may you live long". It is said with palms pressed together.',
+  'si:Thank you': 'Friends often just say තෑන්ක්ස් (thanks) in everyday Sinhala.',
+  'te:No': 'కాదు (kaadu) means "it isn\'t". To refuse something, say వద్దు (vaddu).',
+  'ml:Hello': 'Friends usually skip the formal greeting and ask സുഖമാണോ? (sukhamaano?) straight away.',
+  'zh:Hello': 'Mandarin has four tones. Nǐ hǎo is two third tones, so the first one is said as a rising tone.',
+  'zh:one': 'Chinese numbers are simple: 11 is 十一 (ten-one) and 20 is 二十 (two-ten).',
+  'th:Hello': 'Men end polite sentences with ครับ (khrap), women with ค่ะ (kha): สวัสดีครับ / สวัสดีค่ะ.',
+  'th:Hello, my name is Sam.': 'ผม (phom) means "I" for a man. A woman says ฉัน (chan) or ดิฉัน (dichan).',
+  'vi:Hello': 'Vietnamese has six tones, shown by the marks above and below the vowels.',
+  'pt:Thank you': 'Men say obrigado; women say obrigada.',
+  'ru:Hello': 'Здравствуйте is polite. With friends, say Привет (privet).',
+  'tr:Thank you': 'You will also hear Sağ ol (thanks) between friends.',
+  'sw:Hello': 'Answer Habari? with Nzuri (good) or Salama (peaceful).',
+  'id:Good night': 'Selamat malam is "good evening"; Selamat tidur means "sleep well".'
+});
+
+/* ======================= writing tables ======================= */
+const DEVANAGARI = [
+  { title: 'Vowels', rows: ['अ a,आ aa,इ i,ई ii,उ u', 'ऊ uu,ए e,ऐ ai,ओ o,औ au'] },
+  { title: 'Consonants', rows: ['क ka,ख kha,ग ga,घ gha,च cha', 'छ chha,ज ja,झ jha,ट ṭa,ड ḍa', 'त ta,थ tha,द da,ध dha,न na', 'प pa,फ pha,ब ba,भ bha,म ma', 'य ya,र ra,ल la,व va,स sa,ह ha'] }
+];
+Object.assign(SCRIPTS, {
+  hi: DEVANAGARI,
+  mr: [...DEVANAGARI, { title: 'Marathi extra', rows: ['ळ ḷa'] }],
+  bn: [{ title: 'Vowels', rows: ['অ ô,আ a,ই i,ঈ ii,উ u', 'ঊ uu,এ e,ঐ oi,ও o,ঔ ou'] },
+       { title: 'Consonants', rows: ['ক ka,খ kha,গ ga,ঘ gha,চ cha', 'ছ chha,জ ja,ট ṭa,ড ḍa,ত ta', 'থ tha,দ da,ন na,প pa,ফ pha', 'ব ba,ভ bha,ম ma,র ra,ল la', 'শ sha,স sa,হ ha'] }],
+  ta: [{ title: 'Vowels', rows: ['அ a,ஆ aa,இ i,ஈ ii,உ u', 'ஊ uu,எ e,ஏ ee,ஐ ai,ஒ o', 'ஓ oo,ஔ au'] },
+       { title: 'Consonants', rows: ['க ka,ங nga,ச cha,ஞ nya,ட ṭa', 'ண ṇa,த tha,ந na,ப pa,ம ma', 'ய ya,ர ra,ல la,வ va,ழ zha', 'ள ḷa,ற ṟa,ன ṉa'] }],
+  te: [{ title: 'Vowels', rows: ['అ a,ఆ aa,ఇ i,ఈ ii,ఉ u', 'ఊ uu,ఎ e,ఏ ee,ఐ ai,ఒ o', 'ఓ oo,ఔ au'] },
+       { title: 'Consonants', rows: ['క ka,ఖ kha,గ ga,చ cha,జ ja', 'ట ṭa,డ ḍa,త ta,ద da,న na', 'ప pa,బ ba,మ ma,య ya,ర ra', 'ల la,వ va,స sa,హ ha'] }],
+  ml: [{ title: 'Vowels', rows: ['അ a,ആ aa,ഇ i,ഈ ii,ഉ u', 'ഊ uu,എ e,ഏ ee,ഐ ai,ഒ o', 'ഓ oo,ഔ au'] },
+       { title: 'Consonants', rows: ['ക ka,ഗ ga,ച cha,ജ ja,ട ṭa', 'ഡ ḍa,ത tha,ദ da,ന na,പ pa', 'ബ ba,മ ma,യ ya,ര ra,ല la', 'വ va,സ sa,ഹ ha,ള ḷa,ഴ zha'] }],
+  si: [{ title: 'Vowels', rows: ['අ a,ආ aa,ඇ ae,ඈ aae,ඉ i', 'ඊ ii,උ u,ඌ uu,එ e,ඒ ee', 'ඔ o,ඕ oo'] },
+       { title: 'Consonants', rows: ['ක ka,ග ga,ච cha,ජ ja,ට ṭa', 'ඩ ḍa,ත tha,ද da,න na,ප pa', 'බ ba,ම ma,ය ya,ර ra,ල la', 'ව wa,ස sa,හ ha'] }],
+  ur: [{ title: 'The alphabet (read right to left)', rows: ['ا alif,ب b,پ p,ت t,ٹ ṭ', 'ج j,چ ch,ح ḥ,خ kh,د d', 'ڈ ḍ,ر r,ڑ ṛ,ز z,س s', 'ش sh,ف f,ق q,ک k,گ g', 'ل l,م m,ن n,و w/oo,ہ h', 'ی y/ii,ے e'] }],
+  th: [{ title: 'Consonants', rows: ['ก g,ข kh,ง ng,จ j,ฉ ch', 'ด d,ต t,ถ th,น n,บ b', 'ป p,ผ ph,ม m,ย y,ร r', 'ล l,ว w,ส s,ห h,อ (silent)'] },
+       { title: 'Vowels (shown on อ)', rows: ['อะ a,อา aa,อิ i,อี ii,อุ u', 'อู uu,เอ e,แอ ae,โอ o,ไอ ai'] }],
+  zh: [{ title: 'The four tones (and the neutral one)', rows: ['妈 mā (1st: high and flat),麻 má (2nd: rising),马 mǎ (3rd: dips),骂 mà (4th: falling),吗 ma (neutral)'] },
+       { title: 'First characters', rows: ['人 rén,大 dà,小 xiǎo,口 kǒu,山 shān', '水 shuǐ,火 huǒ,木 mù,日 rì,月 yuè'] }],
+  ru: [{ title: 'The Cyrillic alphabet', rows: ['А a,Б b,В v,Г g,Д d', 'Е ye,Ё yo,Ж zh,З z,И i', 'Й y,К k,Л l,М m,Н n', 'О o,П p,Р r,С s,Т t', 'У u,Ф f,Х kh,Ц ts,Ч ch', 'Ш sh,Щ shch,Ы hard-i,Э e,Ю yu', 'Я ya,Ь soft-sign,Ъ hard-sign'] }],
+  pt: [{ title: 'Tricky sounds', rows: ['ã mãe,ão pão,ç maçã,lh trabalho,nh amanhã', 'rr carro,ê você,ô avô,s casa,x xícara'] }],
+  tr: [{ title: 'Tricky sounds', rows: ['ç çay,ş şimdi,ğ dağ,ı kırmızı,ö göz', 'ü üç,c cuma,j jandarma,i iki,â kâğıt'] }],
+  sw: [{ title: 'Tricky sounds', rows: ["ng' ng'ombe,ny nyumba,dh dhahabu,th thelathini,gh ghali", 'a asante,e elfu,i ile,o moja,u uso'] }],
+  id: [{ title: 'Tricky sounds', rows: ['c cinta,j jalan,ng ngopi,ny nyanyi,sy syukur', 'e enak,é sate,r rumah,kh khas,u buku'] }],
+  vi: [{ title: 'The six tones', rows: ['a ma,à mà,á má,ả mả,ã mã', 'ạ mạ,ơ mơ,ư như,đ đi,ă ăn'] }]
+});
