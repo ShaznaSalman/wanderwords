@@ -1,0 +1,921 @@
+/* Wanderwords — stops 9 to 12 (shopping, weather, the doctor, free time) and the conversations.
+   Same format as langs-more.js:  English = native|romanisation  ("/" between sentence tiles). */
+
+UNITS.push(
+  { id: 9, icon: '🛍️', title: 'Shopping', items: [['shop'], ['money'], ['cheap'], ['expensive'], ['How much is it?'], ["I'll take it"], ['Can I pay by card?']],
+    sents: [['This is too expensive.'], ['I want to buy this.']] },
+  { id: 10, icon: '🌦️', title: 'Weather', items: [['weather'], ['hot'], ['cold'], ['rain'], ['sun'], ['wind'], ['snow']],
+    sents: [['It is raining today.'], ['It is very hot.']] },
+  { id: 11, icon: '🩺', title: 'At the doctor', items: [['doctor'], ['hospital'], ['medicine'], ['head'], ['stomach'], ["I'm sick"], ['Help!']],
+    sents: [['I need a doctor.'], ['My head hurts.']] },
+  { id: 12, icon: '🎵', title: 'Free time', items: [['music'], ['book'], ['movie'], ['sport'], ['beach'], ['I like it'], ["Let's go!"]],
+    sents: [['I like music.'], ['Do you want to go to the beach?']] }
+);
+
+/* conversations: who speaks, and which phrase (by its English). You play B. */
+const DIALOGUES = {
+  1: [['A', 'Hello'], ['B', 'Hello, my name is Sam.'], ['A', 'Nice to meet you'], ['B', 'Thank you, goodbye!']],
+  2: [['A', 'Hello'], ['B', 'Two coffees, please.'], ['A', 'Yes'], ['B', 'Thank you']],
+  3: [['A', 'Hello'], ['B', 'I would like a coffee, please.'], ['A', 'Yes'], ['B', 'The bread is delicious.'], ['A', 'Thank you'], ['B', 'The bill, please']],
+  4: [['A', 'Excuse me'], ['B', 'Yes'], ['A', 'Where is the station?'], ['B', 'straight ahead'], ['A', 'Thank you']],
+  5: [['A', 'Hello'], ['B', 'This is my friend.'], ['A', 'Nice to meet you'], ['B', 'Hello']],
+  7: [['A', 'Today is Monday.'], ['B', 'Yes'], ['A', 'See you tomorrow'], ['B', 'Goodbye']],
+  8: [['A', 'How are you?'], ['B', "I'm fine, thank you."], ['A', 'Do you speak English?'], ['B', "Sorry, I don't understand."]],
+  9: [['A', 'Hello'], ['B', 'How much is it?'], ['A', 'ten'], ['B', 'This is too expensive.'], ['A', 'five'], ['B', "I'll take it"], ['A', 'Thank you'], ['B', 'Can I pay by card?'], ['A', 'Yes']],
+  10: [['A', 'How are you?'], ['B', "I'm fine, thank you."], ['A', 'It is raining today.'], ['B', 'Yes'], ['A', 'See you tomorrow'], ['B', 'Goodbye']],
+  11: [['A', 'Hello'], ['B', 'I need a doctor.'], ['A', 'How are you?'], ['B', 'My head hurts.'], ['A', 'medicine'], ['B', 'Thank you']],
+  12: [['A', 'I like music.'], ['B', 'I like it'], ['A', 'Do you want to go to the beach?'], ['B', "Let's go!"]]
+};
+
+function addWords(id, text) {
+  const d = (LEX[id] ||= {});
+  for (const raw of text.split('\n')) { const line = raw.trim(); if (!line || line.startsWith('#')) continue; const i = line.indexOf(' = '); d[line.slice(0, i).trim()] = line.slice(i + 3).trim() }
+}
+
+addWords('fr', `
+shop = le magasin
+money = l'argent
+cheap = bon marché
+expensive = cher
+How much is it? = C'est combien ?
+I'll take it = Je le prends
+Can I pay by card? = Je peux payer par carte ?
+This is too expensive. = C'est/trop/cher.
+I want to buy this. = Je/veux/acheter/ça.
+weather = le temps
+hot = chaud
+cold = froid
+rain = la pluie
+sun = le soleil
+wind = le vent
+snow = la neige
+It is raining today. = Il/pleut/aujourd'hui.
+It is very hot. = Il/fait/très/chaud.
+doctor = le médecin
+hospital = l'hôpital
+medicine = le médicament
+head = la tête
+stomach = le ventre
+I'm sick = Je suis malade
+Help! = Au secours !
+I need a doctor. = J'ai/besoin/d'un/médecin.
+My head hurts. = J'ai/mal/à/la/tête.
+music = la musique
+book = le livre
+movie = le film
+sport = le sport
+beach = la plage
+I like it = J'aime ça
+Let's go! = Allons-y !
+I like music. = J'aime/la/musique.
+Do you want to go to the beach? = Tu/veux/aller/à/la/plage ?
+`);
+addWords('es', `
+shop = la tienda
+money = el dinero
+cheap = barato
+expensive = caro
+How much is it? = ¿Cuánto cuesta?
+I'll take it = Me lo llevo
+Can I pay by card? = ¿Puedo pagar con tarjeta?
+This is too expensive. = Es/demasiado/caro.
+I want to buy this. = Quiero/comprar/esto.
+weather = el tiempo
+hot = caliente
+cold = frío
+rain = la lluvia
+sun = el sol
+wind = el viento
+snow = la nieve
+It is raining today. = Hoy/llueve.
+It is very hot. = Hace/mucho/calor.
+doctor = el médico
+hospital = el hospital
+medicine = el medicamento
+head = la cabeza
+stomach = el estómago
+I'm sick = Estoy enfermo
+Help! = ¡Socorro!
+I need a doctor. = Necesito/un/médico.
+My head hurts. = Me/duele/la/cabeza.
+music = la música
+book = el libro
+movie = la película
+sport = el deporte
+beach = la playa
+I like it = Me gusta
+Let's go! = ¡Vamos!
+I like music. = Me/gusta/la/música.
+Do you want to go to the beach? = ¿Quieres/ir/a/la/playa?
+`);
+addWords('de', `
+shop = das Geschäft
+money = das Geld
+cheap = billig
+expensive = teuer
+How much is it? = Wie viel kostet das?
+I'll take it = Ich nehme es
+Can I pay by card? = Kann ich mit Karte zahlen?
+This is too expensive. = Das/ist/zu/teuer.
+I want to buy this. = Ich/möchte/das/kaufen.
+weather = das Wetter
+hot = heiß
+cold = kalt
+rain = der Regen
+sun = die Sonne
+wind = der Wind
+snow = der Schnee
+It is raining today. = Heute/regnet/es.
+It is very hot. = Es/ist/sehr/heiß.
+doctor = der Arzt
+hospital = das Krankenhaus
+medicine = das Medikament
+head = der Kopf
+stomach = der Bauch
+I'm sick = Ich bin krank
+Help! = Hilfe!
+I need a doctor. = Ich/brauche/einen/Arzt.
+My head hurts. = Mein/Kopf/tut/weh.
+music = die Musik
+book = das Buch
+movie = der Film
+sport = der Sport
+beach = der Strand
+I like it = Das gefällt mir
+Let's go! = Los geht's!
+I like music. = Ich/mag/Musik.
+Do you want to go to the beach? = Willst/du/zum/Strand/gehen?
+`);
+addWords('it', `
+shop = il negozio
+money = i soldi
+cheap = economico
+expensive = caro
+How much is it? = Quanto costa?
+I'll take it = Lo prendo
+Can I pay by card? = Posso pagare con la carta?
+This is too expensive. = È/troppo/caro.
+I want to buy this. = Voglio/comprare/questo.
+weather = il tempo
+hot = caldo
+cold = freddo
+rain = la pioggia
+sun = il sole
+wind = il vento
+snow = la neve
+It is raining today. = Oggi/piove.
+It is very hot. = Fa/molto/caldo.
+doctor = il medico
+hospital = l'ospedale
+medicine = la medicina
+head = la testa
+stomach = lo stomaco
+I'm sick = Sono malato
+Help! = Aiuto!
+I need a doctor. = Ho/bisogno/di/un/medico.
+My head hurts. = Mi/fa/male/la/testa.
+music = la musica
+book = il libro
+movie = il film
+sport = lo sport
+beach = la spiaggia
+I like it = Mi piace
+Let's go! = Andiamo!
+I like music. = Mi/piace/la/musica.
+Do you want to go to the beach? = Vuoi/andare/in/spiaggia?
+`);
+addWords('ja', `
+shop = 店|mise
+money = お金|okane
+cheap = 安い|yasui
+expensive = 高い|takai
+How much is it? = いくらですか|ikura desu ka
+I'll take it = これをください|kore o kudasai
+Can I pay by card? = カードで払えますか|kādo de haraemasu ka
+This is too expensive. = これは/高すぎます。|kore wa takasugimasu
+I want to buy this. = これを/買いたいです。|kore o kaitai desu
+weather = 天気|tenki
+hot = 暑い|atsui
+cold = 寒い|samui
+rain = 雨|ame
+sun = 太陽|taiyō
+wind = 風|kaze
+snow = 雪|yuki
+It is raining today. = 今日は/雨が/降っています。|kyō wa ame ga futte imasu
+It is very hot. = とても/暑いです。|totemo atsui desu
+doctor = 医者|isha
+hospital = 病院|byōin
+medicine = 薬|kusuri
+head = 頭|atama
+stomach = お腹|onaka
+I'm sick = 具合が悪いです|guai ga warui desu
+Help! = 助けて！|tasukete
+I need a doctor. = 医者が/必要です。|isha ga hitsuyō desu
+My head hurts. = 頭が/痛いです。|atama ga itai desu
+music = 音楽|ongaku
+book = 本|hon
+movie = 映画|eiga
+sport = スポーツ|supōtsu
+beach = ビーチ|bīchi
+I like it = 好きです|suki desu
+Let's go! = 行こう！|ikō
+I like music. = 音楽が/好きです。|ongaku ga suki desu
+Do you want to go to the beach? = ビーチに/行きませんか？|bīchi ni ikimasen ka
+`);
+addWords('ko', `
+shop = 가게|gage
+money = 돈|don
+cheap = 싸요|ssayo
+expensive = 비싸요|bissayo
+How much is it? = 얼마예요?|eolmayeyo
+I'll take it = 이거 살게요|igeo salgeyo
+Can I pay by card? = 카드로 계산할 수 있어요?|kadeuro gyesanhal su isseoyo
+This is too expensive. = 너무/비싸요.|neomu bissayo
+I want to buy this. = 이거/사고/싶어요.|igeo sago sipeoyo
+weather = 날씨|nalssi
+hot = 더워요|deowoyo
+cold = 추워요|chuwoyo
+rain = 비|bi
+sun = 해|hae
+wind = 바람|baram
+snow = 눈|nun
+It is raining today. = 오늘/비가/와요.|oneul biga wayo
+It is very hot. = 정말/더워요.|jeongmal deowoyo
+doctor = 의사|uisa
+hospital = 병원|byeongwon
+medicine = 약|yak
+head = 머리|meori
+stomach = 배|bae
+I'm sick = 아파요|apayo
+Help! = 도와주세요!|dowajuseyo
+I need a doctor. = 의사가/필요해요.|uisaga piryohaeyo
+My head hurts. = 머리가/아파요.|meoriga apayo
+music = 음악|eumak
+book = 책|chaek
+movie = 영화|yeonghwa
+sport = 운동|undong
+beach = 해변|haebyeon
+I like it = 좋아요|joayo
+Let's go! = 가자!|gaja
+I like music. = 저는/음악을/좋아해요.|jeoneun eumageul joahaeyo
+Do you want to go to the beach? = 해변에/갈래요?|haebyeone gallaeyo
+`);
+addWords('ar', `
+shop = متجر|matjar
+money = نقود|nuqūd
+cheap = رخيص|rakhīṣ
+expensive = غالي|ghālī
+How much is it? = بكم هذا؟|bikam hādhā
+I'll take it = سآخذه|saākhudhuh
+Can I pay by card? = هل يمكنني الدفع بالبطاقة؟|hal yumkinunī ad-dafʿ bil-biṭāqa
+This is too expensive. = هذا/غالٍ/جدا.|hādhā ghālin jiddan
+I want to buy this. = أريد/شراء/هذا.|urīd shirāʾ hādhā
+weather = الطقس|aṭ-ṭaqs
+hot = حار|ḥārr
+cold = بارد|bārid
+rain = مطر|maṭar
+sun = شمس|shams
+wind = ريح|rīḥ
+snow = ثلج|thalj
+It is raining today. = إنها/تمطر/اليوم.|innahā tumṭir al-yawm
+It is very hot. = الجو/حار/جدا.|al-jaww ḥārr jiddan
+doctor = طبيب|ṭabīb
+hospital = مستشفى|mustashfā
+medicine = دواء|dawāʾ
+head = رأس|raʾs
+stomach = بطن|baṭn
+I'm sick = أنا مريض|anā marīḍ
+Help! = النجدة!|an-najda
+I need a doctor. = أحتاج/إلى/طبيب.|aḥtāj ilā ṭabīb
+My head hurts. = رأسي/يؤلمني.|raʾsī yuʾlimunī
+music = موسيقى|mūsīqā
+book = كتاب|kitāb
+movie = فيلم|film
+sport = رياضة|riyāḍa
+beach = شاطئ|shāṭiʾ
+I like it = يعجبني|yuʿjibunī
+Let's go! = هيا بنا!|hayyā binā
+I like music. = أحب/الموسيقى.|uḥibb al-mūsīqā
+Do you want to go to the beach? = هل/تريد/الذهاب/إلى/الشاطئ؟|hal turīd adh-dhahāb ilā ash-shāṭiʾ
+`);
+addWords('hi', `
+shop = दुकान|dukaan
+money = पैसा|paisa
+cheap = सस्ता|sasta
+expensive = महँगा|mahanga
+How much is it? = यह कितने का है?|yah kitne ka hai
+I'll take it = मैं यह लूँगा|main yah loonga
+Can I pay by card? = क्या मैं कार्ड से पैसे दे सकता हूँ?|kya main card se paise de sakta hoon
+This is too expensive. = यह/बहुत/महँगा/है।|yah bahut mahanga hai
+I want to buy this. = मुझे/यह/खरीदना/है।|mujhe yah kharidna hai
+weather = मौसम|mausam
+hot = गरम|garam
+cold = ठंडा|thanda
+rain = बारिश|baarish
+sun = धूप|dhoop
+wind = हवा|hawa
+snow = बर्फ़|barf
+It is raining today. = आज/बारिश/हो/रही/है।|aaj baarish ho rahi hai
+It is very hot. = बहुत/गरमी/है।|bahut garmi hai
+doctor = डॉक्टर|doctor
+hospital = अस्पताल|aspataal
+medicine = दवाई|dawaai
+head = सिर|sir
+stomach = पेट|pet
+I'm sick = मैं बीमार हूँ|main beemaar hoon
+Help! = बचाओ!|bachaao
+I need a doctor. = मुझे/डॉक्टर/चाहिए।|mujhe doctor chaahiye
+My head hurts. = मेरे/सिर/में/दर्द/है।|mere sir mein dard hai
+music = संगीत|sangeet
+book = किताब|kitaab
+movie = फ़िल्म|film
+sport = खेल|khel
+beach = समुद्र तट|samudra tat
+I like it = मुझे पसंद है|mujhe pasand hai
+Let's go! = चलो!|chalo
+I like music. = मुझे/संगीत/पसंद/है।|mujhe sangeet pasand hai
+Do you want to go to the beach? = क्या/तुम/समुद्र तट/चलोगे?|kya tum samudra tat chaloge
+`);
+addWords('bn', `
+shop = দোকান|dokan
+money = টাকা|taka
+cheap = সস্তা|shosta
+expensive = দামি|dami
+How much is it? = এটার দাম কত?|etar dam koto
+I'll take it = আমি এটা নেব|ami eta nebo
+Can I pay by card? = কার্ডে দাম দেওয়া যাবে?|karde dam deoa jabe
+This is too expensive. = এটা/খুব/দামি।|eta khub dami
+I want to buy this. = আমি/এটা/কিনতে/চাই।|ami eta kinte chai
+weather = আবহাওয়া|abhawa
+hot = গরম|gorom
+cold = ঠান্ডা|thanda
+rain = বৃষ্টি|brishti
+sun = রোদ|rod
+wind = বাতাস|batash
+snow = তুষার|tushar
+It is raining today. = আজ/বৃষ্টি/হচ্ছে।|aj brishti hochchhe
+It is very hot. = খুব/গরম।|khub gorom
+doctor = ডাক্তার|daktar
+hospital = হাসপাতাল|haspatal
+medicine = ওষুধ|oshudh
+head = মাথা|matha
+stomach = পেট|pet
+I'm sick = আমি অসুস্থ|ami oshustho
+Help! = বাঁচাও!|banchao
+I need a doctor. = আমার/ডাক্তার/দরকার।|amar daktar dorkar
+My head hurts. = আমার/মাথা/ব্যথা/করছে।|amar matha byatha korchhe
+music = গান|gan
+book = বই|boi
+movie = সিনেমা|sinema
+sport = খেলা|khela
+beach = সমুদ্র সৈকত|shomudro shoikot
+I like it = আমার ভালো লাগে|amar bhalo lage
+Let's go! = চলো!|cholo
+I like music. = আমি/গান/ভালোবাসি।|ami gan bhalobashi
+Do you want to go to the beach? = তুমি/কি/সমুদ্র সৈকতে/যাবে?|tumi ki shomudro shoikote jabe
+`);
+addWords('ta', `
+shop = கடை|kadai
+money = பணம்|panam
+cheap = மலிவு|malivu
+expensive = விலை அதிகம்|vilai adhigam
+How much is it? = இது என்ன விலை?|idhu enna vilai
+I'll take it = இதை எடுத்துக்கொள்கிறேன்|idhai eduthukkolgiren
+Can I pay by card? = கார்டில் பணம் கட்டலாமா?|kaardil panam kattalaamaa
+This is too expensive. = இது/ரொம்ப/விலை/அதிகம்.|idhu romba vilai adhigam
+I want to buy this. = நான்/இதை/வாங்க/வேண்டும்.|naan idhai vaanga vendum
+weather = வானிலை|vaanilai
+hot = சூடு|soodu
+cold = குளிர்|kulir
+rain = மழை|mazhai
+sun = வெயில்|veyil
+wind = காற்று|kaatru
+snow = பனி|pani
+It is raining today. = இன்று/மழை/பெய்கிறது.|indru mazhai peygiradhu
+It is very hot. = ரொம்ப/வெயிலாக/இருக்கிறது.|romba veyilaaga irukkiradhu
+doctor = மருத்துவர்|maruththuvar
+hospital = மருத்துவமனை|maruththuvamanai
+medicine = மருந்து|marundhu
+head = தலை|thalai
+stomach = வயிறு|vayiru
+I'm sick = எனக்கு உடம்பு சரியில்லை|enakku udambu sariyillai
+Help! = உதவி!|udhavi
+I need a doctor. = எனக்கு/மருத்துவர்/வேண்டும்.|enakku maruththuvar vendum
+My head hurts. = எனக்குத்/தலை/வலிக்கிறது.|enakku thalai valikkiradhu
+music = இசை|isai
+book = புத்தகம்|puththagam
+movie = திரைப்படம்|thiraippadam
+sport = விளையாட்டு|vilaiyaattu
+beach = கடற்கரை|kadarkarai
+I like it = எனக்குப் பிடிக்கும்|enakku pidikkum
+Let's go! = போகலாம்!|pogalaam
+I like music. = எனக்கு/இசை/பிடிக்கும்.|enakku isai pidikkum
+Do you want to go to the beach? = கடற்கரைக்குப்/போகலாமா?|kadarkaraikku pogalaamaa
+`);
+addWords('te', `
+shop = దుకాణం|dukaanam
+money = డబ్బు|dabbu
+cheap = చౌక|chouka
+expensive = ఖరీదైన|khareedaina
+How much is it? = ఇది ఎంత?|idi enta
+I'll take it = నేను ఇది తీసుకుంటాను|nenu idi teesukuntaanu
+Can I pay by card? = కార్డుతో చెల్లించవచ్చా?|kaardutho chellinchavachchaa
+This is too expensive. = ఇది/చాలా/ఖరీదు.|idi chaalaa khareedu
+I want to buy this. = నేను/ఇది/కొనాలనుకుంటున్నాను.|nenu idi konaalanukuntunnaanu
+weather = వాతావరణం|vaataavaranam
+hot = వేడి|vedi
+cold = చలి|chali
+rain = వర్షం|varsham
+sun = ఎండ|enda
+wind = గాలి|gaali
+snow = మంచు|manchu
+It is raining today. = ఈరోజు/వర్షం/పడుతోంది.|eeroju varsham padutondi
+It is very hot. = చాలా/వేడిగా/ఉంది.|chaalaa vedigaa undi
+doctor = డాక్టర్|daaktar
+hospital = ఆసుపత్రి|aasupatri
+medicine = మందు|mandu
+head = తల|tala
+stomach = కడుపు|kadupu
+I'm sick = నాకు ఒంట్లో బాగాలేదు|naaku ontlo baagaaledu
+Help! = సహాయం!|sahaayam
+I need a doctor. = నాకు/డాక్టర్/కావాలి.|naaku daaktar kaavaali
+My head hurts. = నాకు/తల/నొప్పిగా/ఉంది.|naaku tala noppigaa undi
+music = సంగీతం|sangeetam
+book = పుస్తకం|pustakam
+movie = సినిమా|sinimaa
+sport = ఆట|aata
+beach = సముద్ర తీరం|samudra teeram
+I like it = నాకు ఇష్టం|naaku ishtam
+Let's go! = వెళ్దాం!|veldaam
+I like music. = నాకు/సంగీతం/ఇష్టం.|naaku sangeetam ishtam
+Do you want to go to the beach? = సముద్ర తీరానికి/వెళ్దామా?|samudra teeraaniki veldaamaa
+`);
+addWords('mr', `
+shop = दुकान|dukaan
+money = पैसे|paise
+cheap = स्वस्त|swasta
+expensive = महाग|mahaag
+How much is it? = हे किती आहे?|he kiti aahe
+I'll take it = मी हे घेतो|mi he gheto
+Can I pay by card? = कार्डने पैसे देऊ शकतो का?|kaardne paise deu shakto ka
+This is too expensive. = हे/खूप/महाग/आहे.|he khoop mahaag aahe
+I want to buy this. = मला/हे/विकत/घ्यायचे/आहे.|mala he vikat ghyaayche aahe
+weather = हवामान|havaamaan
+hot = गरम|garam
+cold = थंड|thand
+rain = पाऊस|paaus
+sun = ऊन|oon
+wind = वारा|vaara
+snow = बर्फ|barf
+It is raining today. = आज/पाऊस/पडत/आहे.|aaj paaus padat aahe
+It is very hot. = खूप/गरम/होत/आहे.|khoop garam hot aahe
+doctor = डॉक्टर|doctor
+hospital = रुग्णालय|rugnaalay
+medicine = औषध|aushadh
+head = डोके|doke
+stomach = पोट|pot
+I'm sick = मी आजारी आहे|mi aajaari aahe
+Help! = वाचवा!|vaachva
+I need a doctor. = मला/डॉक्टरची/गरज/आहे.|mala doctorchi garaj aahe
+My head hurts. = माझे/डोके/दुखत/आहे.|maajhe doke dukhat aahe
+music = संगीत|sangeet
+book = पुस्तक|pustak
+movie = चित्रपट|chitrapat
+sport = खेळ|khel
+beach = समुद्रकिनारा|samudrakinaara
+I like it = मला आवडते|mala aavadte
+Let's go! = चला!|chala
+I like music. = मला/संगीत/आवडते.|mala sangeet aavadte
+Do you want to go to the beach? = तुला/समुद्रकिनारी/जायचे/आहे/का?|tula samudrakinaari jaayche aahe ka
+`);
+addWords('ml', `
+shop = കട|kada
+money = പണം|panam
+cheap = വില കുറവ്|vila kuravu
+expensive = വില കൂടുതൽ|vila kooduthal
+How much is it? = ഇതിന് എത്രയാണ്?|ithinu ethrayaanu
+I'll take it = ഞാൻ ഇത് എടുക്കാം|njaan ithu edukkaam
+Can I pay by card? = കാർഡ് വഴി പണം നൽകാമോ?|kaard vazhi panam nalkaamo
+This is too expensive. = ഇതിന്/വില/വളരെ/കൂടുതലാണ്.|ithinu vila valare kooduthalaanu
+I want to buy this. = എനിക്ക്/ഇത്/വാങ്ങണം.|enikku ithu vaanganam
+weather = കാലാവസ്ഥ|kaalaavastha
+hot = ചൂട്|choodu
+cold = തണുപ്പ്|thanuppu
+rain = മഴ|mazha
+sun = വെയിൽ|veyil
+wind = കാറ്റ്|kaattu
+snow = മഞ്ഞ്|manju
+It is raining today. = ഇന്ന്/മഴ/പെയ്യുന്നു.|innu mazha peyyunnu
+It is very hot. = നല്ല/ചൂടാണ്.|nalla choodaanu
+doctor = ഡോക്ടർ|doctor
+hospital = ആശുപത്രി|aashupathri
+medicine = മരുന്ന്|marunnu
+head = തല|thala
+stomach = വയറ്|vayaru
+I'm sick = എനിക്ക് സുഖമില്ല|enikku sukhamilla
+Help! = രക്ഷിക്കണേ!|rakshikkane
+I need a doctor. = എനിക്ക്/ഒരു/ഡോക്ടറെ/വേണം.|enikku oru doctore venam
+My head hurts. = എനിക്ക്/തലവേദനയുണ്ട്.|enikku thalavedanayundu
+music = സംഗീതം|sangeetham
+book = പുസ്തകം|pusthakam
+movie = സിനിമ|cinema
+sport = കളി|kali
+beach = കടൽത്തീരം|kadaltheeram
+I like it = എനിക്ക് ഇഷ്ടമാണ്|enikku ishtamaanu
+Let's go! = പോകാം!|pokaam
+I like music. = എനിക്ക്/സംഗീതം/ഇഷ്ടമാണ്.|enikku sangeetham ishtamaanu
+Do you want to go to the beach? = കടൽത്തീരത്ത്/പോകണോ?|kadaltheerathu pokano
+`);
+addWords('ur', `
+shop = دکان|dukaan
+money = پیسے|paise
+cheap = سستا|sasta
+expensive = مہنگا|mehnga
+How much is it? = یہ کتنے کا ہے؟|yeh kitne ka hai
+I'll take it = میں یہ لوں گا|main yeh loon ga
+Can I pay by card? = کیا میں کارڈ سے ادائیگی کر سکتا ہوں؟|kya main card se adaaegi kar sakta hoon
+This is too expensive. = یہ/بہت/مہنگا/ہے۔|yeh bohat mehnga hai
+I want to buy this. = مجھے/یہ/خریدنا/ہے۔|mujhe yeh khareedna hai
+weather = موسم|mausam
+hot = گرم|garam
+cold = ٹھنڈا|thanda
+rain = بارش|baarish
+sun = دھوپ|dhoop
+wind = ہوا|hawa
+snow = برف|barf
+It is raining today. = آج/بارش/ہو/رہی/ہے۔|aaj baarish ho rahi hai
+It is very hot. = بہت/گرمی/ہے۔|bohat garmi hai
+doctor = ڈاکٹر|doctor
+hospital = ہسپتال|haspataal
+medicine = دوائی|dawaai
+head = سر|sar
+stomach = پیٹ|pet
+I'm sick = میں بیمار ہوں|main beemaar hoon
+Help! = بچاؤ!|bachaao
+I need a doctor. = مجھے/ڈاکٹر/چاہیے۔|mujhe doctor chaahiye
+My head hurts. = میرے/سر/میں/درد/ہے۔|mere sar mein dard hai
+music = موسیقی|mauseeqi
+book = کتاب|kitaab
+movie = فلم|film
+sport = کھیل|khel
+beach = ساحل|saahil
+I like it = مجھے پسند ہے|mujhe pasand hai
+Let's go! = چلو!|chalo
+I like music. = مجھے/موسیقی/پسند/ہے۔|mujhe mauseeqi pasand hai
+Do you want to go to the beach? = کیا/آپ/ساحل/پر/چلیں/گے؟|kya aap saahil par chalenge
+`);
+addWords('si', `
+shop = කඩේ|kade
+money = සල්ලි|salli
+cheap = ලාභයි|laabhai
+expensive = ගණන්|ganan
+How much is it? = මේක කීයද?|meka keeyada
+I'll take it = මම මේක ගන්නවා|mama meka gannawa
+Can I pay by card? = කාඩ් එකෙන් ගෙවන්න පුළුවන්ද?|kaad eken gewanna puluwanda
+This is too expensive. = මේක/ගොඩක්/ගණන්.|meka godak ganan
+I want to buy this. = මට/මේක/ගන්න/ඕනේ.|mata meka ganna one
+weather = කාලගුණය|kaalagunaya
+hot = රස්නෙයි|rasnei
+cold = සීතලයි|seethalai
+rain = වැස්ස|wassa
+sun = අව්ව|awwa
+wind = සුළඟ|sulanga
+snow = හිම|hima
+It is raining today. = අද/වහිනවා.|ada wahinawa
+It is very hot. = හරිම/රස්නෙයි.|harima rasnei
+doctor = දොස්තර|dosthara
+hospital = රෝහල|rohala
+medicine = බෙහෙත්|beheth
+head = ඔළුව|oluwa
+stomach = බඩ|bada
+I'm sick = මට අසනීපයි|mata asaneepai
+Help! = උදව් කරන්න!|udaw karanna
+I need a doctor. = මට/දොස්තර/කෙනෙක්/ඕනේ.|mata dosthara kenek one
+My head hurts. = මගේ/ඔළුව/රිදෙනවා.|mage oluwa ridenawa
+music = සංගීතය|sangeethaya
+book = පොත|potha
+movie = චිත්‍රපටය|chithrapataya
+sport = ක්‍රීඩාව|kreedawa
+beach = වෙරළ|werala
+I like it = මට කැමතියි|mata kamathiyi
+Let's go! = යමු!|yamu
+I like music. = මම/සංගීතයට/කැමතියි.|mama sangeethayata kamathiyi
+Do you want to go to the beach? = වෙරළට/යමුද?|weralata yamuda
+`);
+addWords('zh', `
+shop = 商店|shāngdiàn
+money = 钱|qián
+cheap = 便宜|piányi
+expensive = 贵|guì
+How much is it? = 多少钱？|duōshao qián
+I'll take it = 我要这个|wǒ yào zhège
+Can I pay by card? = 可以刷卡吗？|kěyǐ shuākǎ ma
+This is too expensive. = 这个/太/贵了。|zhège tài guì le
+I want to buy this. = 我/想/买/这个。|wǒ xiǎng mǎi zhège
+weather = 天气|tiānqì
+hot = 热|rè
+cold = 冷|lěng
+rain = 雨|yǔ
+sun = 太阳|tàiyáng
+wind = 风|fēng
+snow = 雪|xuě
+It is raining today. = 今天/下雨。|jīntiān xià yǔ
+It is very hot. = 很/热。|hěn rè
+doctor = 医生|yīshēng
+hospital = 医院|yīyuàn
+medicine = 药|yào
+head = 头|tóu
+stomach = 肚子|dùzi
+I'm sick = 我生病了|wǒ shēngbìng le
+Help! = 救命！|jiùmìng
+I need a doctor. = 我/需要/医生。|wǒ xūyào yīshēng
+My head hurts. = 我/头/疼。|wǒ tóu téng
+music = 音乐|yīnyuè
+book = 书|shū
+movie = 电影|diànyǐng
+sport = 运动|yùndòng
+beach = 海滩|hǎitān
+I like it = 我喜欢|wǒ xǐhuan
+Let's go! = 走吧！|zǒu ba
+I like music. = 我/喜欢/音乐。|wǒ xǐhuan yīnyuè
+Do you want to go to the beach? = 你/想/去/海滩/吗？|nǐ xiǎng qù hǎitān ma
+`);
+addWords('th', `
+shop = ร้านค้า|raan khaa
+money = เงิน|ngoen
+cheap = ถูก|thuuk
+expensive = แพง|phaeng
+How much is it? = เท่าไหร่|thao rai
+I'll take it = เอาอันนี้|ao an nee
+Can I pay by card? = จ่ายบัตรได้ไหม|jaai bat dai mai
+This is too expensive. = อันนี้/แพง/เกินไป|an nee phaeng goen pai
+I want to buy this. = อยาก/ซื้อ/อันนี้|yaak sue an nee
+weather = อากาศ|aakaat
+hot = ร้อน|ron
+cold = หนาว|nao
+rain = ฝน|fon
+sun = ดวงอาทิตย์|duang aathit
+wind = ลม|lom
+snow = หิมะ|hima
+It is raining today. = วันนี้/ฝน/ตก|wan nee fon tok
+It is very hot. = ร้อน/มาก|ron maak
+doctor = หมอ|mor
+hospital = โรงพยาบาล|rong phayaabaan
+medicine = ยา|yaa
+head = หัว|hua
+stomach = ท้อง|thong
+I'm sick = ไม่สบาย|mai sabaai
+Help! = ช่วยด้วย|chuay duay
+I need a doctor. = ต้องการ/หมอ|tong gaan mor
+My head hurts. = ปวด/หัว|puat hua
+music = ดนตรี|dontree
+book = หนังสือ|nangsue
+movie = หนัง|nang
+sport = กีฬา|geelaa
+beach = ชายหาด|chaai haat
+I like it = ชอบ|chop
+Let's go! = ไปกันเถอะ|pai gan thoe
+I like music. = ผม/ชอบ/ดนตรี|phom chop dontree
+Do you want to go to the beach? = อยาก/ไป/ชายหาด/ไหม|yaak pai chaai haat mai
+`);
+addWords('id', `
+shop = toko
+money = uang
+cheap = murah
+expensive = mahal
+How much is it? = Berapa harganya?
+I'll take it = Saya ambil ini
+Can I pay by card? = Bisa bayar pakai kartu?
+This is too expensive. = Ini/terlalu/mahal.
+I want to buy this. = Saya/mau/beli/ini.
+weather = cuaca
+hot = panas
+cold = dingin
+rain = hujan
+sun = matahari
+wind = angin
+snow = salju
+It is raining today. = Hari/ini/hujan.
+It is very hot. = Panas/sekali.
+doctor = dokter
+hospital = rumah sakit
+medicine = obat
+head = kepala
+stomach = perut
+I'm sick = Saya sakit
+Help! = Tolong!
+I need a doctor. = Saya/perlu/dokter.
+My head hurts. = Kepala/saya/sakit.
+music = musik
+book = buku
+movie = film
+sport = olahraga
+beach = pantai
+I like it = Saya suka
+Let's go! = Ayo!
+I like music. = Saya/suka/musik.
+Do you want to go to the beach? = Mau/ke/pantai?
+`);
+addWords('vi', `
+shop = cửa hàng
+money = tiền
+cheap = rẻ
+expensive = đắt
+How much is it? = Bao nhiêu tiền?
+I'll take it = Tôi lấy cái này
+Can I pay by card? = Tôi trả bằng thẻ được không?
+This is too expensive. = Cái/này/đắt/quá.
+I want to buy this. = Tôi/muốn/mua/cái/này.
+weather = thời tiết
+hot = nóng
+cold = lạnh
+rain = mưa
+sun = mặt trời
+wind = gió
+snow = tuyết
+It is raining today. = Hôm/nay/trời/mưa.
+It is very hot. = Trời/rất/nóng.
+doctor = bác sĩ
+hospital = bệnh viện
+medicine = thuốc
+head = đầu
+stomach = bụng
+I'm sick = Tôi bị ốm
+Help! = Cứu với!
+I need a doctor. = Tôi/cần/bác/sĩ.
+My head hurts. = Tôi/bị/đau/đầu.
+music = âm nhạc
+book = sách
+movie = phim
+sport = thể thao
+beach = bãi biển
+I like it = Tôi thích
+Let's go! = Đi thôi!
+I like music. = Tôi/thích/âm/nhạc.
+Do you want to go to the beach? = Bạn/có/muốn/đi/biển/không?
+`);
+addWords('pt', `
+shop = a loja
+money = o dinheiro
+cheap = barato
+expensive = caro
+How much is it? = Quanto custa?
+I'll take it = Vou levar
+Can I pay by card? = Posso pagar com cartão?
+This is too expensive. = Está/muito/caro.
+I want to buy this. = Quero/comprar/isto.
+weather = o tempo
+hot = quente
+cold = frio
+rain = a chuva
+sun = o sol
+wind = o vento
+snow = a neve
+It is raining today. = Hoje/está/chovendo.
+It is very hot. = Está/muito/quente.
+doctor = o médico
+hospital = o hospital
+medicine = o remédio
+head = a cabeça
+stomach = a barriga
+I'm sick = Estou doente
+Help! = Socorro!
+I need a doctor. = Preciso/de/um/médico.
+My head hurts. = Estou/com/dor/de/cabeça.
+music = a música
+book = o livro
+movie = o filme
+sport = o esporte
+beach = a praia
+I like it = Eu gosto
+Let's go! = Vamos!
+I like music. = Eu/gosto/de/música.
+Do you want to go to the beach? = Você/quer/ir/à/praia?
+`);
+addWords('ru', `
+shop = магазин|magazin
+money = деньги|dengi
+cheap = дёшево|dyoshevo
+expensive = дорого|dorogo
+How much is it? = Сколько это стоит?|skolko eto stoit
+I'll take it = Я возьму это|ya vozmu eto
+Can I pay by card? = Можно оплатить картой?|mozhno oplatit kartoy
+This is too expensive. = Это/слишком/дорого.|eto slishkom dorogo
+I want to buy this. = Я/хочу/купить/это.|ya khochu kupit eto
+weather = погода|pogoda
+hot = жарко|zharko
+cold = холодно|kholodno
+rain = дождь|dozhd
+sun = солнце|solntse
+wind = ветер|veter
+snow = снег|sneg
+It is raining today. = Сегодня/идёт/дождь.|segodnya idyot dozhd
+It is very hot. = Очень/жарко.|ochen zharko
+doctor = врач|vrach
+hospital = больница|bolnitsa
+medicine = лекарство|lekarstvo
+head = голова|golova
+stomach = живот|zhivot
+I'm sick = Я болен|ya bolen
+Help! = Помогите!|pomogite
+I need a doctor. = Мне/нужен/врач.|mne nuzhen vrach
+My head hurts. = У/меня/болит/голова.|u menya bolit golova
+music = музыка|muzyka
+book = книга|kniga
+movie = фильм|film
+sport = спорт|sport
+beach = пляж|plyazh
+I like it = Мне нравится|mne nravitsya
+Let's go! = Пойдём!|poydyom
+I like music. = Я/люблю/музыку.|ya lyublyu muzyku
+Do you want to go to the beach? = Хочешь/пойти/на/пляж?|khochesh poyti na plyazh
+`);
+addWords('tr', `
+shop = dükkân
+money = para
+cheap = ucuz
+expensive = pahalı
+How much is it? = Ne kadar?
+I'll take it = Bunu alıyorum
+Can I pay by card? = Kartla ödeyebilir miyim?
+This is too expensive. = Bu/çok/pahalı.
+I want to buy this. = Bunu/almak/istiyorum.
+weather = hava
+hot = sıcak
+cold = soğuk
+rain = yağmur
+sun = güneş
+wind = rüzgâr
+snow = kar
+It is raining today. = Bugün/yağmur/yağıyor.
+It is very hot. = Hava/çok/sıcak.
+doctor = doktor
+hospital = hastane
+medicine = ilaç
+head = baş
+stomach = mide
+I'm sick = Hastayım
+Help! = İmdat!
+I need a doctor. = Doktora/ihtiyacım/var.
+My head hurts. = Başım/ağrıyor.
+music = müzik
+book = kitap
+movie = film
+sport = spor
+beach = plaj
+I like it = Hoşuma gitti
+Let's go! = Hadi gidelim!
+I like music. = Müziği/seviyorum.
+Do you want to go to the beach? = Plaja/gitmek/ister/misin?
+`);
+addWords('sw', `
+shop = duka
+money = pesa
+cheap = rahisi
+expensive = ghali
+How much is it? = Bei gani?
+I'll take it = Nitachukua
+Can I pay by card? = Naweza kulipa kwa kadi?
+This is too expensive. = Hii/ni/ghali/sana.
+I want to buy this. = Nataka/kununua/hii.
+weather = hali ya hewa
+hot = joto
+cold = baridi
+rain = mvua
+sun = jua
+wind = upepo
+snow = theluji
+It is raining today. = Leo/kuna/mvua.
+It is very hot. = Kuna/joto/sana.
+doctor = daktari
+hospital = hospitali
+medicine = dawa
+head = kichwa
+stomach = tumbo
+I'm sick = Mimi ni mgonjwa
+Help! = Msaada!
+I need a doctor. = Ninahitaji/daktari.
+My head hurts. = Kichwa/kinauma.
+music = muziki
+book = kitabu
+movie = filamu
+sport = michezo
+beach = ufukwe
+I like it = Ninapenda
+Let's go! = Twende!
+I like music. = Ninapenda/muziki.
+Do you want to go to the beach? = Unataka/kwenda/ufukweni?
+`);
+
+Object.assign(NOTES, {
+  'es:hot': 'For the weather, Spanish says Hace calor ("it makes heat"). Caliente is for hot things, like soup.',
+  'fr:hot': 'For the weather, say Il fait chaud. Avoir chaud means you feel hot.',
+  'de:I like it': 'Das gefällt mir literally means "that pleases me".',
+  'ko:stomach': '배 also means "pear" and "boat". Context tells you which!',
+  'ja:hot': '暑い (atsui) is hot weather. A hot drink is 熱い, also read atsui.',
+  'hi:I\'ll take it': 'A woman says मैं यह लूँगी (main yah loongi).',
+  'ur:I\'ll take it': 'A woman says میں یہ لوں گی (main yeh loon gi).',
+  'si:expensive': 'ගණන් (ganan) is the everyday word for "pricey". You will also hear මිල අධිකයි (mila adhikai).',
+  'th:I need a doctor.': 'Add ครับ (khrap) or ค่ะ (kha) at the end to be polite.',
+  'zh:I like it': '喜欢 (xǐhuan) is "like". For things you love, say 很喜欢 (hěn xǐhuan).'
+});
