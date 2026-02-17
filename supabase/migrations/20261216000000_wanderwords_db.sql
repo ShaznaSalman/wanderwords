@@ -84,3 +84,84 @@ create table if not exists public.ww_notes (
   primary key (lang_id, en)
 );
 
+-- the Writing / Sounds page: each row of the table is "letter sound,letter sound,…"
+create table if not exists public.ww_script_tables (
+  lang_id text   not null references public.ww_languages (id) on update cascade on delete cascade,
+  pos     int    not null check (pos between 0 and 20),
+  title   text   not null check (length(title) between 1 and 80),
+  rows    text[] not null check (cardinality(rows) between 1 and 40),
+  primary key (lang_id, pos)
+);
+
+create table if not exists public.ww_ranks (
+  miles int  primary key check (miles >= 0),
+  name  text not null check (length(name) between 1 and 40)
+);
+
+-- everyone can read the course; nobody can change it through the app (only the dashboard can)
+do $$
+declare t text;
+begin
+  foreach t in array array['ww_regions','ww_languages','ww_stops','ww_stop_entries','ww_translations','ww_dialogue_lines','ww_notes','ww_script_tables','ww_ranks'] loop
+    execute format('alter table public.%I enable row level security', t);
+    execute format('drop policy if exists "anyone can read" on public.%I', t);
+    execute format('create policy "anyone can read" on public.%I for select to anon, authenticated using (true)', t);
+    execute format('revoke all on public.%I from anon, authenticated', t);
+    execute format('grant select on public.%I to anon, authenticated', t);
+  end loop;
+end $$;
+
+-- ============================================================ 2. learner progress
+create table if not exists public.ww_learners (
+  user_id        uuid primary key references auth.users (id) on delete cascade,
+  goal           int  not null default 30 check (goal between 1 and 1000),           -- miles a day
+  current_lang   text not null default '' check (current_lang ~ '^[a-z]{0,3}$'),
+  settings       jsonb not null default '{}' check (jsonb_typeof(settings) = 'object' and pg_column_size(settings) < 20000),
+  streak         int  not null default 0 check (streak between 0 and 100000),
+  last_day       date,                                                                -- the last day with practice
+  day_date       date,                                                                -- today's goal counter…
+  day_miles      int  not null default 0 check (day_miles between 0 and 1000000),     -- …and its miles
+  client_updated bigint not null default 0,                                           -- when the device last changed settings (ms)
+  updated_at     timestamptz not null default now()
+);
+-- badges earned: { "first": "2026-12-14", … }, each with the first date it was earned
+alter table public.ww_learners add column if not exists badges jsonb not null default '{}'
+  check (jsonb_typeof(badges) = 'object' and pg_column_size(badges) < 10000);
+
+-- miles are kept per device, so two devices that both earned miles add up
+create table if not exists public.ww_device_miles (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  device  text not null check (device ~ '^[A-Za-z0-9_-]{1,40}$'),
+  miles   int  not null check (miles between 0 and 100000000),
+  primary key (user_id, device)
+);
+
+-- passport stamps: a stop landed in a language, with the first date it was landed
+create table if not exists public.ww_landings (
+  user_id   uuid not null references auth.users (id) on delete cascade,
+  lang_id   text not null references public.ww_languages (id) on update cascade,
+  stop_id   int  not null references public.ww_stops (id) on update cascade,
+  landed_on date not null,
+  primary key (user_id, lang_id, stop_id)
+);
+
+-- spaced repetition: each learned word's memory box (0–6) and when it is next due
+create table if not exists public.ww_word_memory (
+  user_id     uuid not null references auth.users (id) on delete cascade,
+  lang_id     text not null references public.ww_languages (id) on update cascade,
+  word_id     int  not null check (word_id between 100 and 9999),
+  box         smallint not null check (box between 0 and 6),
+  due         date,
+  right_count int  not null default 0 check (right_count between 0 and 1000000),
+  wrong_count int  not null default 0 check (wrong_count between 0 and 1000000),
+  primary key (user_id, lang_id, word_id)
+);
+
+create table if not exists public.ww_lang_progress (
+  user_id       uuid not null references auth.users (id) on delete cascade,
+  lang_id       text not null references public.ww_languages (id) on update cascade,
+  sounds        int  not null default 0 check (sounds between 0 and 1000000),       -- writing-quiz score
+  stars_updated bigint not null default 0,                                          -- when the starred list last changed (ms)
+  primary key (user_id, lang_id)
+);
+
