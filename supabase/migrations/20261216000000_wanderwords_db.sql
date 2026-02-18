@@ -261,3 +261,76 @@ begin
   last_d := public.ww_date(p->>'last');
   day_d := public.ww_date(p->'day'->>'date');
 
+  insert into public.ww_learners as o (user_id, goal, current_lang, settings, streak, last_day, day_date, day_miles, client_updated, badges)
+  values (uid,
+          least(greatest(coalesce(public.ww_num(p->>'goal'), 30), 1), 1000),
+          case when coalesce(p->>'cur', '') ~ '^[a-z]{0,3}$' then coalesce(p->>'cur', '') else '' end,
+          case when jsonb_typeof(p->'settings') = 'object' and pg_column_size(p->'settings') < 20000 then p->'settings' else '{}'::jsonb end,
+          case when last_d is null then 0 else least(coalesce(public.ww_num(p->>'streak'), 0), 100000) end,
+          last_d, day_d,
+          case when day_d is null then 0 else least(coalesce(public.ww_num(p->'day'->>'xp'), 0), 1000000) end,
+          cu,
+          (select coalesce(jsonb_object_agg(b.key, b.d::text), '{}') from (
+             select e.key, public.ww_date(e.value) as d from jsonb_each_text(public.ww_obj(p->'badges')) e
+              where e.key ~ '^[a-z0-9-]{1,30}$' and public.ww_date(e.value) is not null limit 100) b))
+  on conflict (user_id) do update set
+    goal         = case when excluded.client_updated > o.client_updated then excluded.goal else o.goal end,
+    current_lang = case when excluded.client_updated > o.client_updated then excluded.current_lang else o.current_lang end,
+    settings     = case when excluded.client_updated > o.client_updated then excluded.settings else o.settings end,
+    client_updated = greatest(o.client_updated, excluded.client_updated),
+    badges = (select coalesce(jsonb_object_agg(k, v), '{}') from (
+                select key as k, min(value) as v from (select * from jsonb_each_text(o.badges) union all select * from jsonb_each_text(excluded.badges)) t
+                 group by key limit 100) u),
+    streak   = case when excluded.last_day is not null and (o.last_day is null or excluded.last_day > o.last_day or (excluded.last_day = o.last_day and excluded.streak > o.streak)) then excluded.streak else o.streak end,
+    last_day = case when excluded.last_day is not null and (o.last_day is null or excluded.last_day > o.last_day) then excluded.last_day else o.last_day end,
+    day_miles = case when excluded.day_date is not null and (o.day_date is null or excluded.day_date > o.day_date or (excluded.day_date = o.day_date and excluded.day_miles > o.day_miles)) then excluded.day_miles else o.day_miles end,
+    day_date  = case when excluded.day_date is not null and (o.day_date is null or excluded.day_date > o.day_date) then excluded.day_date else o.day_date end;
+
+  insert into public.ww_device_miles (user_id, device, miles)
+  select uid, d.key, least(public.ww_num(d.value #>> '{}'), 100000000)
+    from jsonb_each(public.ww_obj(p->'xpBy')) d
+   where d.key ~ '^[A-Za-z0-9_-]{1,40}$' and public.ww_num(d.value #>> '{}') is not null
+   limit 200
+  on conflict (user_id, device) do update set miles = greatest(public.ww_device_miles.miles, excluded.miles);
+
+  for lid, lj in select key, value from jsonb_each(public.ww_obj(p->'langs')) limit 100 loop
+    continue when jsonb_typeof(lj) is distinct from 'object' or not exists (select 1 from public.ww_languages where id = lid);
+
+    insert into public.ww_landings (user_id, lang_id, stop_id, landed_on)
+    select uid, lid, s.id, x.d
+      from jsonb_each_text(public.ww_obj(lj->'done')) e
+      cross join lateral (select public.ww_num(e.key) as sid, public.ww_date(e.value) as d) x
+      join public.ww_stops s on s.id = x.sid
+     where x.d is not null
+    on conflict (user_id, lang_id, stop_id) do update set landed_on = least(public.ww_landings.landed_on, excluded.landed_on);
+
+    insert into public.ww_word_memory as o (user_id, lang_id, word_id, box, due, right_count, wrong_count)
+    select uid, lid, x.wid, x.box, x.due, x.r, x.w
+      from jsonb_each(public.ww_obj(lj->'words')) e
+      cross join lateral (select public.ww_num(e.key) as wid,
+                                 least(coalesce(public.ww_num(e.value->>'box'), 0), 6)::smallint as box,
+                                 public.ww_date(e.value->>'due') as due,
+                                 least(coalesce(public.ww_num(e.value->>'right'), 0), 1000000)::int as r,
+                                 least(coalesce(public.ww_num(e.value->>'wrong'), 0), 1000000)::int as w) x
+     where jsonb_typeof(e.value) = 'object' and x.wid between 100 and 9999
+     limit 5000
+    on conflict (user_id, lang_id, word_id) do update set box = excluded.box, due = excluded.due, right_count = excluded.right_count, wrong_count = excluded.wrong_count
+     where excluded.right_count + excluded.wrong_count > o.right_count + o.wrong_count
+        or (excluded.right_count + excluded.wrong_count = o.right_count + o.wrong_count and coalesce(excluded.due, '-infinity') > coalesce(o.due, '-infinity'));
+
+    select stars_updated into su from public.ww_lang_progress where user_id = uid and lang_id = lid;
+    insert into public.ww_lang_progress as o (user_id, lang_id, sounds, stars_updated)
+    values (uid, lid, least(coalesce(public.ww_num(lj->>'sounds'), 0), 1000000), cu)
+    on conflict (user_id, lang_id) do update set sounds = greatest(o.sounds, excluded.sounds), stars_updated = greatest(o.stars_updated, excluded.stars_updated);
+    -- starred words: the newer copy wins as a whole (so un-starring sticks)
+    if su is null or cu >= su then
+      delete from public.ww_starred where user_id = uid and lang_id = lid;
+      insert into public.ww_starred (user_id, lang_id, word_id)
+      select distinct uid, lid, public.ww_num(v #>> '{}')
+        from jsonb_array_elements(case when jsonb_typeof(lj->'stars') = 'array' then lj->'stars' else '[]'::jsonb end) v
+       where public.ww_num(v #>> '{}') between 100 and 9999
+       limit 2000;
+    end if;
+  end loop;
+end $$;
+
