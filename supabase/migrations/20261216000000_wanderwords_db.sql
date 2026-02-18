@@ -165,3 +165,99 @@ create table if not exists public.ww_lang_progress (
   primary key (user_id, lang_id)
 );
 
+create table if not exists public.ww_starred (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  lang_id text not null references public.ww_languages (id) on update cascade,
+  word_id int  not null check (word_id between 100 and 9999),
+  primary key (user_id, lang_id, word_id)
+);
+
+create or replace function public.ww_touch() returns trigger language plpgsql set search_path = '' as $$
+begin new.updated_at := now(); return new; end $$;
+drop trigger if exists ww_touch on public.ww_learners;
+create trigger ww_touch before update on public.ww_learners for each row execute function public.ww_touch();
+
+-- each person can read only their own rows; writing goes through ww_push only
+do $$
+declare t text;
+begin
+  foreach t in array array['ww_learners','ww_device_miles','ww_landings','ww_word_memory','ww_lang_progress','ww_starred'] loop
+    execute format('alter table public.%I enable row level security', t);
+    execute format('drop policy if exists "own rows" on public.%I', t);
+    execute format('create policy "own rows" on public.%I for select to authenticated using (user_id = auth.uid())', t);
+    execute format('revoke all on public.%I from anon, authenticated', t);
+    execute format('grant select on public.%I to authenticated', t);
+  end loop;
+end $$;
+
+-- ============================================================ 3. functions
+-- forgiving readers: anything that isn't a sensible number or date becomes null instead of an error
+create or replace function public.ww_num(t text) returns bigint language sql immutable set search_path = '' as $$
+  select case when t ~ '^[0-9]{1,12}$' then t::bigint end $$;
+create or replace function public.ww_date(t text) returns date language plpgsql immutable set search_path = '' as $$
+begin
+  if t is null or t !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' then return null; end if;
+  return t::date;
+exception when others then return null;
+end $$;
+create or replace function public.ww_obj(j jsonb) returns jsonb language sql immutable set search_path = '' as $$
+  select case when jsonb_typeof(j) = 'object' then j else '{}'::jsonb end $$;
+
+-- everything the signed-in person has, in the same shape the app keeps in the browser (null if nothing yet)
+create or replace function public.ww_pull() returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare
+  uid uuid := auth.uid();
+  l public.ww_learners;
+  langs jsonb;
+begin
+  if uid is null then raise exception 'Sign in first' using errcode = '42501'; end if;
+  select * into l from public.ww_learners where user_id = uid;
+  select coalesce(jsonb_object_agg(x.lang_id, jsonb_build_object(
+      'done',   coalesce((select jsonb_object_agg(d.stop_id::text, d.landed_on::text) from public.ww_landings d where d.user_id = uid and d.lang_id = x.lang_id), '{}'),
+      'words',  coalesce((select jsonb_object_agg(w.word_id::text, jsonb_build_object('box', w.box, 'due', coalesce(w.due::text, ''), 'right', w.right_count, 'wrong', w.wrong_count))
+                          from public.ww_word_memory w where w.user_id = uid and w.lang_id = x.lang_id), '{}'),
+      'stars',  coalesce((select jsonb_agg(s.word_id order by s.word_id) from public.ww_starred s where s.user_id = uid and s.lang_id = x.lang_id), '[]'),
+      'sounds', coalesce((select p.sounds from public.ww_lang_progress p where p.user_id = uid and p.lang_id = x.lang_id), 0))), '{}')
+    into langs
+    from (select lang_id from public.ww_landings where user_id = uid
+          union select lang_id from public.ww_word_memory where user_id = uid
+          union select lang_id from public.ww_lang_progress where user_id = uid
+          union select lang_id from public.ww_starred where user_id = uid) x;
+  if l.user_id is null and langs = '{}'::jsonb and not exists (select 1 from public.ww_device_miles where user_id = uid) then
+    return null;
+  end if;
+  return jsonb_build_object(
+    'xp',      coalesce((select sum(miles) from public.ww_device_miles where user_id = uid), 0),
+    'xpBy',    coalesce((select jsonb_object_agg(device, miles) from public.ww_device_miles where user_id = uid), '{}'),
+    'streak',  coalesce(l.streak, 0),
+    'last',    coalesce(l.last_day::text, ''),
+    'day',     jsonb_build_object('date', coalesce(l.day_date::text, ''), 'xp', coalesce(l.day_miles, 0)),
+    'goal',    coalesce(l.goal, 30),
+    'cur',     coalesce(l.current_lang, ''),
+    'settings', coalesce(l.settings, '{}'),
+    'badges',  coalesce(l.badges, '{}'),
+    'langs',   langs,
+    'updated', coalesce(l.client_updated, 0));
+end $$;
+
+-- save the app's copy, merging with what is stored so that nothing is ever lost:
+-- miles per device keep the highest; a stamp keeps its first date; a word keeps the most practised copy;
+-- settings and starred words keep the newest; the streak keeps the latest day.
+create or replace function public.ww_push(p jsonb) returns void
+language plpgsql volatile security definer set search_path = '' as $$
+declare
+  uid uuid := auth.uid();
+  cu bigint;
+  lid text;
+  lj jsonb;
+  su bigint;
+  last_d date; day_d date;
+begin
+  if uid is null then raise exception 'Sign in first' using errcode = '42501'; end if;
+  if jsonb_typeof(p) is distinct from 'object' then raise exception 'Progress must be an object' using errcode = '22023'; end if;
+  if pg_column_size(p) > 3000000 then raise exception 'Progress is too large' using errcode = '22023'; end if;
+  cu := coalesce(public.ww_num(p->>'updated'), 0);
+  last_d := public.ww_date(p->>'last');
+  day_d := public.ww_date(p->'day'->>'date');
+
