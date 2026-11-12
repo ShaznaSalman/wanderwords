@@ -3425,3 +3425,65 @@ insert into public.ww_notes (lang_id, en, note) values
   ('zh', 'I like it', '喜欢 (xǐhuan) is "like". For things you love, say 很喜欢 (hěn xǐhuan).')
 on conflict (lang_id, en) do nothing;
 
+insert into public.ww_script_tables (lang_id, pos, title, rows) values
+  ('ja', 0, 'Hiragana', array['あ a,い i,う u,え e,お o', 'か ka,き ki,く ku,け ke,こ ko', 'さ sa,し shi,す su,せ se,そ so', 'た ta,ち chi,つ tsu,て te,と to', 'な na,に ni,ぬ nu,ね ne,の no', 'は ha,ひ hi,ふ fu,へ he,ほ ho', 'ま ma,み mi,む mu,め me,も mo', 'や ya,ゆ yu,よ yo', 'ら ra,り ri,る ru,れ re,ろ ro', 'わ wa,を wo,ん n']::text[]),
+  ('ja', 1, 'Katakana', array['ア a,イ i,ウ u,エ e,オ o', 'カ ka,キ ki,ク ku,ケ ke,コ ko', 'サ sa,シ shi,ス su,セ se,ソ so', 'タ ta,チ chi,ツ tsu,テ te,ト to', 'ナ na,ニ ni,ヌ nu,ネ ne,ノ no', 'ハ ha,ヒ hi,フ fu,ヘ he,ホ ho', 'マ ma,ミ mi,ム mu,メ me,モ mo', 'ヤ ya,ユ yu,ヨ yo', 'ラ ra,リ ri,ル ru,レ re,ロ ro', 'ワ wa,ヲ wo,ン n']::text[]),
+  ('ko', 0, 'Consonants', array['ㄱ g/k,ㄴ n,ㄷ d/t,ㄹ r/l,ㅁ m', 'ㅂ b/p,ㅅ s,ㅇ ng/silent,ㅈ j,ㅊ ch', 'ㅋ k,ㅌ t,ㅍ p,ㅎ h']::text[]),
+  ('ko', 1, 'Vowels', array['ㅏ a,ㅑ ya,ㅓ eo,ㅕ yeo,ㅗ o', 'ㅛ yo,ㅜ u,ㅠ yu,ㅡ eu,ㅣ i']::text[]),
+  ('ko', 2, 'Your first syllables', array['가 ga,나 na,다 da,라 ra,마 ma', '바 ba,사 sa,아 a,자 ja,하 ha']::text[]),
+  ('fr', 0, 'Tricky sounds', array['é café,è père,ç français,eau l''eau,ou nous', 'oi trois,an enfant,on bonjour,in vin,u tu']::text[]),
+  ('es', 0, 'Tricky sounds', array['ñ mañana,ll calle,j jamón,rr perro,h hola (silent)', 'll llamo,z diez,c cena,gu guitarra,qu queso']::text[]),
+  ('de', 0, 'Tricky sounds', array['ä Käse,ö schön,ü grün,ß weiß,ch ich', 'ei drei,ie sieben,eu heute,w Wasser,z zehn']::text[]),
+  ('ar', 0, 'The alphabet (read right to left)', array['ا a/ā,ب b,ت t,ث th,ج j,ح ḥ,خ kh', 'د d,ذ dh,ر r,ز z,س s,ش sh,ص ṣ', 'ض ḍ,ط ṭ,ظ ẓ,ع ʿ,غ gh,ف f,ق q', 'ك k,ل l,م m,ن n,ه h,و w/ū,ي y/ī']::text[]),
+  ('ar', 1, 'Short vowel marks', array['بَ ba,بِ bi,بُ bu,بْ b (no vowel)']::text[]),
+  ('it', 0, 'Tricky sounds', array['ci ciao,ce cena,ch chiamo,gn gnocchi,gli famiglia', 'sc pesce,gi giallo,zz pizza,cc caffè,è è']::text[]),
+  ('hi', 0, 'Vowels', array['अ a,आ aa,इ i,ई ii,उ u', 'ऊ uu,ए e,ऐ ai,ओ o,औ au']::text[]),
+  ('hi', 1, 'Consonants', array['क ka,ख kha,ग ga,घ gha,च cha', 'छ chha,ज ja,झ jha,ट ṭa,ड ḍa', 'त ta,थ tha,द da,ध dha,न na', 'प pa,फ pha,ब ba,भ bha,म ma', 'य ya,र ra,ल la,व va,स sa,ह ha']::text[]),
+  ('mr', 0, 'Vowels', array['अ a,आ aa,इ i,ई ii,उ u', 'ऊ uu,ए e,ऐ ai,ओ o,औ au']::text[]),
+  ('mr', 1, 'Consonants', array['क ka,ख kha,ग ga,घ gha,च cha', 'छ chha,ज ja,झ jha,ट ṭa,ड ḍa', 'त ta,थ tha,द da,ध dha,न na', 'प pa,फ pha,ब ba,भ bha,म ma', 'य ya,र ra,ल la,व va,स sa,ह ha']::text[]),
+  ('mr', 2, 'Marathi extra', array['ळ ḷa']::text[]),
+  ('bn', 0, 'Vowels', array['অ ô,আ a,ই i,ঈ ii,উ u', 'ঊ uu,এ e,ঐ oi,ও o,ঔ ou']::text[]),
+  ('bn', 1, 'Consonants', array['ক ka,খ kha,গ ga,ঘ gha,চ cha', 'ছ chha,জ ja,ট ṭa,ড ḍa,ত ta', 'থ tha,দ da,ন na,প pa,ফ pha', 'ব ba,ভ bha,ম ma,র ra,ল la', 'শ sha,স sa,হ ha']::text[]),
+  ('ta', 0, 'Vowels', array['அ a,ஆ aa,இ i,ஈ ii,உ u', 'ஊ uu,எ e,ஏ ee,ஐ ai,ஒ o', 'ஓ oo,ஔ au']::text[]),
+  ('ta', 1, 'Consonants', array['க ka,ங nga,ச cha,ஞ nya,ட ṭa', 'ண ṇa,த tha,ந na,ப pa,ம ma', 'ய ya,ர ra,ல la,வ va,ழ zha', 'ள ḷa,ற ṟa,ன ṉa']::text[]),
+  ('te', 0, 'Vowels', array['అ a,ఆ aa,ఇ i,ఈ ii,ఉ u', 'ఊ uu,ఎ e,ఏ ee,ఐ ai,ఒ o', 'ఓ oo,ఔ au']::text[]),
+  ('te', 1, 'Consonants', array['క ka,ఖ kha,గ ga,చ cha,జ ja', 'ట ṭa,డ ḍa,త ta,ద da,న na', 'ప pa,బ ba,మ ma,య ya,ర ra', 'ల la,వ va,స sa,హ ha']::text[]),
+  ('ml', 0, 'Vowels', array['അ a,ആ aa,ഇ i,ഈ ii,ഉ u', 'ഊ uu,എ e,ഏ ee,ഐ ai,ഒ o', 'ഓ oo,ഔ au']::text[]),
+  ('ml', 1, 'Consonants', array['ക ka,ഗ ga,ച cha,ജ ja,ട ṭa', 'ഡ ḍa,ത tha,ദ da,ന na,പ pa', 'ബ ba,മ ma,യ ya,ര ra,ല la', 'വ va,സ sa,ഹ ha,ള ḷa,ഴ zha']::text[]),
+  ('si', 0, 'Vowels', array['අ a,ආ aa,ඇ ae,ඈ aae,ඉ i', 'ඊ ii,උ u,ඌ uu,එ e,ඒ ee', 'ඔ o,ඕ oo']::text[]),
+  ('si', 1, 'Consonants', array['ක ka,ග ga,ච cha,ජ ja,ට ṭa', 'ඩ ḍa,ත tha,ද da,න na,ප pa', 'බ ba,ම ma,ය ya,ර ra,ල la', 'ව wa,ස sa,හ ha']::text[]),
+  ('ur', 0, 'The alphabet (read right to left)', array['ا alif,ب b,پ p,ت t,ٹ ṭ', 'ج j,چ ch,ح ḥ,خ kh,د d', 'ڈ ḍ,ر r,ڑ ṛ,ز z,س s', 'ش sh,ف f,ق q,ک k,گ g', 'ل l,م m,ن n,و w/oo,ہ h', 'ی y/ii,ے e']::text[]),
+  ('th', 0, 'Consonants', array['ก g,ข kh,ง ng,จ j,ฉ ch', 'ด d,ต t,ถ th,น n,บ b', 'ป p,ผ ph,ม m,ย y,ร r', 'ล l,ว w,ส s,ห h,อ (silent)']::text[]),
+  ('th', 1, 'Vowels (shown on อ)', array['อะ a,อา aa,อิ i,อี ii,อุ u', 'อู uu,เอ e,แอ ae,โอ o,ไอ ai']::text[]),
+  ('zh', 0, 'The four tones (and the neutral one)', array['妈 mā (1st: high and flat),麻 má (2nd: rising),马 mǎ (3rd: dips),骂 mà (4th: falling),吗 ma (neutral)']::text[]),
+  ('zh', 1, 'First characters', array['人 rén,大 dà,小 xiǎo,口 kǒu,山 shān', '水 shuǐ,火 huǒ,木 mù,日 rì,月 yuè']::text[]),
+  ('ru', 0, 'The Cyrillic alphabet', array['А a,Б b,В v,Г g,Д d', 'Е ye,Ё yo,Ж zh,З z,И i', 'Й y,К k,Л l,М m,Н n', 'О o,П p,Р r,С s,Т t', 'У u,Ф f,Х kh,Ц ts,Ч ch', 'Ш sh,Щ shch,Ы hard-i,Э e,Ю yu', 'Я ya,Ь soft-sign,Ъ hard-sign']::text[]),
+  ('pt', 0, 'Tricky sounds', array['ã mãe,ão pão,ç maçã,lh trabalho,nh amanhã', 'rr carro,ê você,ô avô,s casa,x xícara']::text[]),
+  ('tr', 0, 'Tricky sounds', array['ç çay,ş şimdi,ğ dağ,ı kırmızı,ö göz', 'ü üç,c cuma,j jandarma,i iki,â kâğıt']::text[]),
+  ('sw', 0, 'Tricky sounds', array['ng'' ng''ombe,ny nyumba,dh dhahabu,th thelathini,gh ghali', 'a asante,e elfu,i ile,o moja,u uso']::text[]),
+  ('id', 0, 'Tricky sounds', array['c cinta,j jalan,ng ngopi,ny nyanyi,sy syukur', 'e enak,é sate,r rumah,kh khas,u buku']::text[]),
+  ('vi', 0, 'The six tones', array['a ma,à mà,á má,ả mả,ã mã', 'ạ mạ,ơ mơ,ư như,đ đi,ă ăn']::text[])
+on conflict (lang_id, pos) do nothing;
+
+insert into public.ww_ranks (miles, name) values
+  (0, 'Day tripper'),
+  (100, 'Backpacker'),
+  (300, 'Frequent flyer'),
+  (700, 'Globetrotter'),
+  (1500, 'Jet-setter'),
+  (3000, 'Ambassador')
+on conflict (miles) do nothing;
+-- <<< seed
+
+-- ============================================================ 4. copy progress from the older table, once
+do $$
+declare r record;
+begin
+  if to_regclass('public.wanderwords_progress') is not null then
+    for r in execute 'select user_id, data from public.wanderwords_progress' loop
+      perform set_config('request.jwt.claim.sub', r.user_id::text, true);
+      perform public.ww_push(r.data);
+    end loop;
+    perform set_config('request.jwt.claim.sub', '', true);
+  end if;
+end $$;
