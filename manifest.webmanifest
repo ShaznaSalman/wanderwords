@@ -1,0 +1,17 @@
+{
+  "name": "Wanderwords: learn a language, one flight at a time",
+  "short_name": "Wanderwords",
+  "description": "Learn 23 languages from around the world. Each lesson is a stop on a route, and your passport collects the stamps.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff1dd",
+  "theme_color": "#12494f",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
