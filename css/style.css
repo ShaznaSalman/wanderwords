@@ -316,3 +316,21 @@ h1, h2, h3 { font-weight: 400 } .nat { font-family: var(--sans); font-weight: 70
   .ticket { grid-template-columns: 1fr } .thost { height: 190px } .idrow { gap: 16px } .photo > div { width: 130px; height: 158px } .idinfo b { font-size: 17px } .idinfo input { font-size: 20px }
   .patches { gap: 14px 6px } .bdg .patch { width: 86px } .faces { grid-template-columns: repeat(4, 1fr) } .faces span { width: 64px; height: 64px } .vstamps { grid-template-columns: repeat(3, 1fr) } .vstamps svg { width: 100px; height: 100px } .vstamps > div { width: 100px } .turner { gap: 8px } #pno { min-width: 0 }
 }
+
+/* ---------- the advanced stops ("Seasoned traveller") ---------- */
+.map[style*="--rows:3"] { height: 780px }
+.advband { position: absolute; left: 0; right: 0; top: 61%; bottom: 0; background: rgba(243,166,50,.13); border-top: 2px dashed rgba(180,85,59,.35) }
+.advtag { position: absolute; left: 50%; top: 61%; transform: translate(-50%, -50%); margin: 0; z-index: 2; padding: 4px 16px; border-radius: 999px; background: var(--deep, #12494f); color: #fff1da; font: 700 11px var(--mono); letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; box-shadow: 0 3px 0 rgba(0,0,0,.18) }
+.stop.adv .dot { border-style: double; border-width: 5px; background: #fff1da }
+.stop.adv.done .dot { background: var(--ink) }
+.stop.adv .lbl b { color: #b4553b }
+.advhead { margin: 14px 0 6px; text-align: center; font: 700 12px var(--mono); letter-spacing: 2px; text-transform: uppercase; color: #b4553b }
+.visahead ~ .vstamps:not(.adv) { gap: 4px } .visahead ~ .vstamps:not(.adv) > div { height: 100px } .visahead ~ .vstamps:not(.adv) svg { width: 100px; height: 100px } .visahead ~ .vstamps:not(.adv) .gap { width: 82px; height: 82px; margin: 9px 0 }
+.advhead { margin: 6px 0 2px }
+.vstamps.adv { grid-template-columns: repeat(6, 1fr) } .vstamps.adv > div { width: 76px; height: 76px } .vstamps.adv svg { width: 74px; height: 74px } .vstamps.adv .gap { width: 64px; height: 64px; margin: 6px 0 } .vstamps.adv .gap small { font-size: 9px; padding: 0 6px } .vstamps.adv .gap span { font-size: 18px }
+@media (max-width: 760px) {
+  .map[style*="--rows:3"] { height: auto } .advband { display: none }
+  .advtag { position: static; transform: none; align-self: center; margin: 6px 0 0 }
+  .vstamps.adv { grid-template-columns: repeat(3, 1fr) } .advhead { letter-spacing: 1px; font-size: 11px }
+}
+

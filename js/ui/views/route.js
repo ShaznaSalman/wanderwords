@@ -6,14 +6,14 @@ VIEWS.route = (el, lang) => {
   const P = L(lang), due = dueWords(lang).length, n = learned(lang), hard = hardWords(lang).length;
   const next = UNITS.find(u => !P.done[u.id]);
   const per = 6, rows = Math.ceil(UNITS.length / per);
-  const pos = UNITS.map((u, i) => { const r = Math.floor(i / per), c = r % 2 ? per - 1 - i % per : i % per; return [9 + c * (82 / (per - 1)), rows > 1 ? 22 + r * (56 / (rows - 1)) + (c % 2 ? 5 : -5) : 50] });
+  const pos = UNITS.map((u, i) => { const r = Math.floor(i / per), c = r % 2 ? per - 1 - i % per : i % per; return [9 + c * (82 / (per - 1)), rows > 1 ? (rows === 3 ? [15, 41, 81][r] : 22 + r * (56 / (rows - 1))) + (c % 2 ? 5 : -5) : 50] });
   el.innerHTML = `
     <section class="ticket">
       <div class="thost" style="--bg:${hostBg(lang)}">${hostPic(lang)}</div>
       <div class="tmain"><p class="kicker">Flight ${l.flight}, to see ${esc(hostOf(lang).name)}</p>
         <h1>${esc(l.name)} <span class="nat">${esc(l.native)}</span></h1>
         <div class="tgrid"><div><small>From</small><b>Home</b></div><div class="arrow">✈ ✈ ✈</div><div><small>To</small><b>${esc(l.city)} ${l.code}</b></div>
-          <div><small>Stops landed</small><b>${Object.keys(P.done).length}/${UNITS.length}</b></div><div><small>Words in your bag</small><b>${n}</b></div><div><small>Gate</small><b>${l.gate}</b></div></div></div>
+          <div><small>Stops landed</small><b>${Object.keys(P.done).length}/${UNITS.length}</b></div><div><small>Words in your bag</small><b>${n}</b></div><div><small>Levels reached</small><b>${crowns(lang)}/${UNITS.length * 4}</b></div></div></div>
       <div class="tstub">
         <a class="btn big" href="#/fly/${lang}/${(next || UNITS[0]).id}">${next ? (Object.keys(P.done).length ? '▶ Continue' : '▶ Start flying') : '▶ Fly again'}</a>
         <a class="btn ${due ? 'warn' : 'ghost'}" href="#/review/${lang}">🛂 Customs check${due ? ` · ${due} due` : ''}</a>

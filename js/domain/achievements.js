@@ -5,7 +5,8 @@ const wordCount = st => Object.values(st.langs || {}).reduce((n, l) => n + Objec
 const started = st => LANGS.filter(l => Object.keys(st.langs?.[l.id]?.done || {}).length);
 const BADGES = [
   { id: 'first',     icon: '🛬', name: 'First landing',     desc: 'Land your first stop',                          goal: 1,    of: st => stampCount(st) },
-  { id: 'route',     icon: '🗺️', name: 'End of the line',   desc: 'Land every stop on one route',                   goal: 1,    of: st => started(st).some(l => UNITS.every(u => st.langs[l.id].done[u.id])) ? 1 : 0 },
+  { id: 'route',     icon: '🗺️', name: 'End of the line',   desc: 'Land the first 12 stops of one route',                   goal: 1,    of: st => started(st).some(l => UNITS.filter(u => !u.adv).every(u => st.langs[l.id].done[u.id])) ? 1 : 0 },
+  { id: 'seasoned',  icon: '🧭', name: 'Seasoned traveller', desc: 'Land every advanced stop in one language',      goal: 1,    of: st => started(st).some(l => UNITS.filter(u => u.adv).every(u => st.langs[l.id].done[u.id])) ? 1 : 0 },
   { id: 'stamps25',  icon: '📕', name: 'Full visa page',     desc: 'Collect 25 stamps',                              goal: 25,   of: stampCount },
   { id: 'stamps100', icon: '📮', name: 'Stamp collector',   desc: 'Collect 100 stamps',                             goal: 100,  of: stampCount },
   { id: 'words100',  icon: '🎒', name: 'Heavy bag',          desc: 'Learn 100 words',                                goal: 100,  of: wordCount },
