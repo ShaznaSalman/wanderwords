@@ -386,3 +386,23 @@ h1, h2, h3 { font-weight: 400 } .nat { font-family: var(--sans); font-weight: 70
 .stage .card.quests { min-height: 0; display: block; text-align: left; align-items: stretch }
 /* the route: quests under the map */
 .routeside { margin-top: 24px } .routeside .quests { max-width: 760px; margin: 0 auto }
+/* lessons */
+.flystat { display: flex; align-items: center; gap: 10px; margin-left: auto }
+.hearts, .tries { display: flex; gap: 2px } .hearts .gi, .tries .gi { width: 24px; height: 24px }
+.hearts .gi.off, .tries .gi.off { opacity: .8 }
+.clock { display: flex; align-items: center; gap: 4px; font: 700 15px var(--mono); padding: 4px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line) } .clock .gi { width: 20px; height: 20px } .clock.low { color: var(--bad); border-color: var(--bad); animation: pulse 1s infinite }
+.flyname small.lvtag { display: flex; align-items: center; gap: 4px; font: 700 11px var(--mono); letter-spacing: .5px; text-transform: uppercase; color: var(--muted) } .lvtag .gi { width: 16px; height: 16px } .lvtag.gold { color: #b07d0e }
+.legendbar .track i { background: linear-gradient(90deg, #f3c02e, #e0a21c) }
+.combo { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; padding: 2px 10px 2px 4px; border-radius: 999px; background: #fff1da; color: var(--coral); font-weight: 800 } .combo .gi { width: 20px; height: 20px }
+.gapline { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; font-size: 24px; font-weight: 600; margin: 10px 0 22px; max-width: 640px }
+.gap { min-width: 90px; padding: 2px 12px; border-bottom: 3px solid var(--ink); text-align: center; color: var(--ink) } .gap.right { color: var(--good); border-color: var(--good) } .gap.wrong { color: var(--bad); border-color: var(--bad) }
+.opts.row2 { max-width: 560px }
+.fixline .tile { font-size: 20px } .fixline .tile.sel { border-color: var(--bad); background: #fbe6e4 }
+.tile.wrongword { border-color: var(--good); background: #e5f4ec; opacity: 1 } .tile.wrongword s { color: var(--bad); margin-right: 4px }
+.q-translate .prompt, .q-dictate .prompt { display: flex; align-items: center; gap: 14px; justify-content: center } .q-translate .face { width: 56px; height: 56px }
+.q-translate input.type, .q-dictate input.type { max-width: 620px }
+.nohearts .bigheart .gi { width: 96px; height: 96px; margin: 0 auto 6px }
+.landed.gold { background: linear-gradient(180deg, #fff4d6, var(--card) 45%) }
+.goldstamp { filter: sepia(1) saturate(3) hue-rotate(-12deg) brightness(1.02) }
+.lvdone { display: flex; align-items: center; gap: 16px; justify-content: center; margin: 4px 0 10px } .lvdone p { margin: 0; text-align: left; max-width: 360px }
+.landed.failed p { max-width: 480px; margin: 0 auto 18px }
