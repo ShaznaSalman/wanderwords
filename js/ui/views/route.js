@@ -25,11 +25,15 @@ VIEWS.route = (el, lang) => {
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="mapline"><path d="${pos.map((p, i) => (i ? 'L' : 'M') + p[0] + ',' + p[1]).join(' ')}"/></svg>
       ${UNITS.map((u, i) => {
         const done = P.done[u.id], open = done || u.id === 1 || P.done[u.id - 1], cur = next && next.id === u.id;
-        return `<a class="stop ${done ? 'done' : ''} ${cur ? 'cur' : ''} ${open ? '' : 'locked'}" style="left:${pos[i][0]}%;top:${pos[i][1]}%"
-          ${open ? `href="#/fly/${lang}/${u.id}"` : 'aria-disabled="true"'} title="${open ? '' : 'Land the stop before this one first'}">
-          <span class="dot">${open ? u.icon : '🔒'}</span><span class="lbl"><b>Stop ${u.id}</b>${esc(u.title)}</span>
+        return `${u.adv && !UNITS[i - 1]?.adv ? `<div class="advband"></div><p class="advtag">✦ Seasoned traveller ✦</p>` : ''}<a class="stop ${u.adv ? 'adv' : ''} ${done ? 'done' : ''} ${cur ? 'cur' : ''} ${open ? '' : 'locked'}" style="left:${pos[i][0]}%;top:${pos[i][1]}%"
+          ${open ? `href="#/fly/${lang}/${u.id}"` : 'aria-disabled="true"'} title="${open ? '' : u.adv && !UNITS[i - 1]?.adv ? 'Land all 12 first stops to open the advanced stops' : 'Land the stop before this one first'}">
+          <span class="dot">${open ? levelRing(levelOf(lang, u.id)) : ''}${open ? u.icon : '🔒'}${levelOf(lang, u.id) >= 4 ? `<span class="crownmark">${ICON.crown}</span>` : ''}</span><span class="lbl"><b>Stop ${u.id}${done ? ` · Level ${levelOf(lang, u.id)}` : ''}</b>${esc(u.title)}</span>
           ${done ? stamp(lang, u.id, '', { size: 64, cls: 'mini', rot: (i % 2 ? 9 : -8) }) : ''}${cur ? '<span class="plane">✈</span>' : ''}</a>`;
       }).join('')}
-    </section>`;
+    </section>
+    <div class="routeside">${questCard()}</div>`;
+  bindQuests(el);
+  // tapping an open stop shows its levels and story
+  $$('.stop:not(.locked)', el).forEach(a => a.onclick = e => { e.preventDefault(); stopSheet(lang, +a.getAttribute('href').split('/').pop()) });
   $$('.stop.locked', el).forEach(a => a.onclick = e => { e.preventDefault(); toast('🔒 Land the stop before this one first') });
 };

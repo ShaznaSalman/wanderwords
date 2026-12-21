@@ -9,6 +9,7 @@ VIEWS.settings = el => {
       <label>Speaking speed <input type="range" id="rate" min="0.5" max="1.2" step="0.1" value="${S.settings.rate}"> <span id="rateV">${S.settings.rate}</span></label>
       <label class="chk"><input type="checkbox" id="roman" ${S.settings.roman ? 'checked' : ''}> Show English letters under words written in another script</label>
       <label class="chk"><input type="checkbox" id="sfx" ${S.settings.sfx ? 'checked' : ''}> Sound effects</label>
+      <label class="chk"><input type="checkbox" id="hearts" ${heartsOn() ? 'checked' : ''}> Hearts: each mistake in a stop costs a heart (turn off for no limits, e.g. with children)</label>
       <h3>Voices on this device</h3><div id="voices"></div>
       <h3>Your progress</h3>
       <div class="row"><button class="btn ghost" id="exp">⬇ Save a backup</button><label class="btn ghost">⬆ Open a backup<input type="file" id="imp" accept=".json,application/json" hidden></label><button class="btn danger" id="reset">Start over</button></div>
@@ -48,6 +49,7 @@ VIEWS.settings = el => {
   $('#rate', el).oninput = e => { S.settings.rate = +e.target.value; $('#rateV', el).textContent = e.target.value; save() };
   $('#roman', el).onchange = e => { S.settings.roman = e.target.checked; save() };
   $('#sfx', el).onchange = e => { S.settings.sfx = e.target.checked; save() };
+  $('#hearts', el).onchange = e => { S.settings.hearts = e.target.checked; save() };
   $('#exp', el).onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' })); a.download = 'wanderwords-backup-' + today() + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000) };
   $('#imp', el).onchange = async e => {
     const f = e.target.files[0]; if (!f) return;

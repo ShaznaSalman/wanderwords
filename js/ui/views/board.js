@@ -18,6 +18,7 @@ VIEWS.board = el => {
         <p class="herostats"><span><b>${S.xp}</b> miles</span><span><b>${stamps}</b> stamp${stamps === 1 ? '' : 's'}</span><span><b>${totalDue}</b> word${totalDue === 1 ? '' : 's'} to review</span></p></div>
       <div class="crowd" aria-hidden="true">${CROWD.map((r, i) => `<div class="r${i}">${r.map(id => hostPic(id)).join('')}</div>`).join(`<div class="hedge">${['twig', 'sun', 'twig3', 'pink', 'leaf', 'protea', 'twig2', 'lilac', 'twig', 'sun', 'twig3', 'pink'].map(k => FLORA[k]).join('')}</div>`)}</div>
     </section>
+    ${S.cur ? questCard() : ''}
     <section class="finder" id="finder">
       <div class="regions" role="group" aria-label="Region">${REGIONS.map(r => `<button data-r="${r.id}">${esc(r.id === 'all' ? 'Everywhere' : r.name)} <small>${r.id === 'all' ? LANGS.length : LANGS.filter(l => l.regions?.includes(r.id)).length}</small></button>`).join('')}</div>
       <input class="search" id="bq" type="search" placeholder="Search a language or a country" value="${esc(B.q)}" aria-label="Search a language or a country">
@@ -37,7 +38,7 @@ VIEWS.board = el => {
         <span class="who"><b>${esc(l.name)}</b><i>${esc(l.native)}</i><small>${esc(hostOf(l.id).name)} in ${esc(l.city)}</small>${due ? `<small class="due">${due} to review</small>` : ''}</span></a>`;
     }).join('') || `<p class="noflights">Nothing matches “${esc(B.q)}”. Try a country like India, or a language like Tamil.</p>`;
   };
-  draw();
+  draw(); bindQuests(el);
   $('#meet', el)?.addEventListener('click', () => $('#finder', el).scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' }));
   $('.regions', el).onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; B.region = b.dataset.r; B.q = ''; $('#bq', el).value = ''; save(); draw() };
   $('.chips', el).onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const same = plain(B.q) === plain(b.dataset.c); B.q = same ? '' : b.dataset.c; B.region = 'all'; $('#bq', el).value = B.q; save(); draw() };
