@@ -18,7 +18,7 @@ VIEWS.route = (el, lang) => {
         <a class="btn big" href="#/fly/${lang}/${(next || UNITS[0]).id}">${next ? (Object.keys(P.done).length ? '▶ Continue' : '▶ Start flying') : '▶ Fly again'}</a>
         <a class="btn ${due ? 'warn' : 'ghost'}" href="#/review/${lang}">🛂 Customs check${due ? ` · ${due} due` : ''}</a>
         ${hard ? `<a class="btn ghost" href="#/review/${lang}/hard" title="Practise only the words you miss most">🎯 Hard words · ${hard}</a>` : ''}
-        <div class="tlinks"><a href="#/talk/${lang}">💬 Conversations</a><a href="#/phrases/${lang}">📖 Phrasebook</a><a href="#/sounds/${lang}">🔤 ${NONLATIN(lang) ? 'Writing' : 'Sounds'}</a></div>
+        <div class="tlinks"><a href="#/stories/${lang}">📖 Stories</a><a href="#/talk/${lang}">💬 Conversations</a><a href="#/phrases/${lang}">📖 Phrasebook</a><a href="#/sounds/${lang}">🔤 ${NONLATIN(lang) ? 'Writing' : 'Sounds'}</a></div>
       </div>
     </section>
     <section class="map" aria-label="Route" style="--rows:${rows}">

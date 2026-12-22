@@ -15,5 +15,5 @@ function route() {
 }
 addEventListener('hashchange', route);
 // redraw when the progress or the course changes underneath, but never in the middle of a lesson
-const redraw = () => { if (!['fly', 'review'].includes(document.body.dataset.view)) route() };
+const redraw = () => { if (!['fly', 'review', 'story'].includes(document.body.dataset.view)) route() };
 Bus.on('state-replaced', redraw); Bus.on('content-changed', redraw);

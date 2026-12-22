@@ -24,6 +24,7 @@ const BADGES = [
   { id: 'memory',    icon: '🧠', name: 'Long memory',        desc: 'Keep a word until it only needs a review every 32 days', goal: 1, of: st => Object.values(st.langs || {}).some(l => Object.values(l.words || {}).some(w => w.box >= 6)) ? 1 : 0 },
   { id: 'legend',    icon: '👑', name: 'Legendary',          desc: 'Finish level 4 of any stop',                     goal: 1,    of: st => legends(st) },
   { id: 'legend10',  icon: '👑', name: 'Living legend',      desc: 'Make 10 stops legendary',                        goal: 10,   of: st => legends(st) },
+  { id: 'stories',   icon: '📖', name: 'Storyteller',        desc: 'Read 5 stories',                                 goal: 5,    of: storyCount },
   { id: 'chests',    icon: '🧰', name: 'Treasure hunter',    desc: 'Open 7 quest chests',                            goal: 7,    of: st => st.chests || 0 },
   { id: 'tough',     icon: '🎯', name: 'Tough cookie',       desc: 'Finish a hard-words review',                     goal: 1,    of: st => 0 }
 ];
