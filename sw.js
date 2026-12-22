@@ -3,7 +3,7 @@
      (so a new version shows up on the next visit); bump VERSION when releasing to clear old caches
    - Google fonts: cached the first time they are used
    - the database (Supabase): always the network; the app has its own offline copy of the course and progress */
-const VERSION = 'ww-2026-12-19';
+const VERSION = 'ww-2026-12-22b';
 const SHELL = [
   './',
   'index.html',
@@ -15,10 +15,12 @@ const SHELL = [
   'js/content/data.js',
   'js/content/langs-more.js',
   'js/content/stops-more.js',
+  'js/content/advanced.js',
   'js/content/extras.js',
   'js/domain/util.js',
   'js/domain/course.js',
   'js/domain/progress.js',
+  'js/domain/game.js',
   'js/domain/answers.js',
   'js/domain/achievements.js',
   'js/config.js',
@@ -33,12 +35,14 @@ const SHELL = [
   'js/ui/router.js',
   'js/ui/people.js',
   'js/ui/flora.js',
+  'js/ui/game-ui.js',
   'js/ui/hud.js',
   'js/ui/signin.js',
   'js/ui/views/stamp.js',
   'js/ui/views/board.js',
   'js/ui/views/route.js',
   'js/ui/views/lesson.js',
+  'js/ui/views/story.js',
   'js/ui/views/phrasebook.js',
   'js/ui/views/conversations.js',
   'js/ui/views/sounds.js',
