@@ -85,11 +85,12 @@ test('push then pull gives back the same progress', async () => {
   const mine = {
     xp: 75, xpBy: { laptop: 75 }, streak: 3, last: '2026-12-14', day: { date: '2026-12-14', xp: 20 }, goal: 50, cur: 'ta',
     settings: { rate: 0.8, roman: true, sfx: false, voices: {} }, badges: { first: '2026-12-12' }, updated: 1000,
-    langs: { ta: { done: { 1: '2026-12-12', 2: '2026-12-13' }, words: { 100: { box: 3, due: '2026-12-18', right: 3, wrong: 1 }, 101: { box: 1, due: '2026-12-15', right: 0, wrong: 1 } }, stars: [100], sounds: 7 },
-             fr: { done: { 1: '2026-12-14' }, words: {}, stars: [], sounds: 0 } }
+    langs: { ta: { done: { 1: '2026-12-12', 2: '2026-12-13' }, words: { 100: { box: 3, due: '2026-12-18', right: 3, wrong: 1 }, 101: { box: 1, due: '2026-12-15', right: 0, wrong: 1 } }, stars: [100], sounds: 7, lv: { 1: 4, 2: 2 }, st: { 1: '2026-12-13' } },
+             fr: { done: { 1: '2026-12-14' }, words: {}, stars: [], sounds: 0, lv: {}, st: {} } }
   };
-  await push(A, mine);
-  assert.deepEqual(await pull(A), mine);
+  const game = { freezes: 1, chests: 2, hearts: { n: 3, at: 1765000000000 }, quests: { date: '2026-12-14', list: [{ id: 'miles', goal: 50, have: 20 }], chest: '' }, frozen: ['2026-12-10'] };
+  await push(A, { ...mine, ...game });
+  assert.deepEqual(await pull(A), { ...mine, game });
 });
 
 test('two devices merge without losing anything', async () => {
@@ -157,4 +158,14 @@ test('running the migration again keeps edits made in the dashboard', async () =
   await db.exec(`update public.ww_translations set text = 'Coucou' where lang_id = 'fr' and en = 'Hello'`);
   await db.exec(NEW);
   assert.equal((await db.query(`select text from public.ww_translations where lang_id = 'fr' and en = 'Hello'`)).rows[0].text, 'Coucou');
+});
+
+test('levels keep the highest and stories the first date, across devices', async () => {
+  const D = '55555555-5555-4555-8555-555555555555';
+  await db.exec(`insert into auth.users (id, email) values ('${D}', 'd@x.com')`);
+  await push(D, { updated: 10, langs: { si: { done: { 1: '2026-12-10' }, lv: { 1: 3, 2: 1 }, st: { 1: '2026-12-12' } } } });
+  await push(D, { updated: 5, langs: { si: { done: { 1: '2026-12-11' }, lv: { 1: 2, 2: 4, 3: 9, x: 2 }, st: { 1: '2026-12-11', 2: 'soon' } } } });
+  const p = await pull(D);
+  assert.deepEqual(p.langs.si.lv, { 1: 3, 2: 4 }, 'highest level wins; nonsense is dropped');
+  assert.deepEqual(p.langs.si.st, { 1: '2026-12-11' }, 'first reading date wins');
 });

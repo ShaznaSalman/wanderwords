@@ -8,7 +8,7 @@ const MIGRATION = ROOT + 'supabase/migrations/20261216000000_wanderwords_db.sql'
 
 export function loadCourse() {
   const ctx = vm.createContext({ console, window: {} });
-  const files = ['data.js', 'langs-more.js', 'stops-more.js', 'extras.js'].map(f => readFileSync(ROOT + 'js/content/' + f, 'utf8'));
+  const files = ['data.js', 'langs-more.js', 'stops-more.js', 'advanced.js', 'extras.js'].map(f => readFileSync(ROOT + 'js/content/' + f, 'utf8'));
   vm.runInContext(files.join('\n;\n') + '\n;globalThis.__C = { LANGS, UNITS, LEX, NOTES, SCRIPTS, RANKS, REGIONS, DIALOGUES };', ctx);
   return ctx.__C;
 }
