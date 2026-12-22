@@ -177,7 +177,7 @@ function runLesson(el, lang, unit, mode, lvl = 1) {
     card.querySelector('input,button.opt,.tile')?.focus?.({ preventScroll: true });
   }
   const say = w => speak(lang, w.text);
-  const audioBtn = (w, big) => `<button class="say ${big ? 'big' : ''}" data-say title="Hear it (Space)">🔊</button>`;
+  const audioBtn = (w, big) => `<button class="say ${big ? 'big' : ''} ${voiceFor(lang) ? '' : 'novoice'}" data-say title="Hear it (Space)">🔊</button>`;
   const roman = w => S.settings.roman && w.roman ? `<span class="roman">${esc(w.roman)}</span>` : '';
   const bindSay = (card, w) => { replay = () => say(w); $$('[data-say]', card).forEach(b => b.onclick = () => say(w)); $$('[data-slow]', card).forEach(b => b.onclick = () => speak(lang, w.text, true)) };
 

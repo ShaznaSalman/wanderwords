@@ -17,7 +17,7 @@ VIEWS.settings = el => {
   const drawVoices = () => {
     $('#voices', el).innerHTML = LANGS.map(l => { const vs = voicesFor(l.id), cur = voiceFor(l.id);
       return `<div class="vrow"><span>${esc(l.name)}</span>${vs.length ? `<select data-v="${l.id}">${vs.map(v => `<option ${cur && cur.name === v.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select><button class="say" data-test="${l.id}">🔊</button>`
-        : `<em>No ${esc(l.name)} voice installed. You can still learn with the text; to hear it, add the language in Windows Settings → Time &amp; language → Speech.</em>`}</div>` }).join('');
+        : `<em>No ${esc(l.name)} voice in this browser. You can still learn with the text; to hear it, open Wanderwords in <b>Microsoft Edge</b>, which has voices for every language here (with the internet on).</em>`}</div>` }).join('');
   };
   drawVoices(); leave.push(Bus.on('voices', drawVoices));
   const drawCloud = () => {

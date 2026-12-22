@@ -3,7 +3,7 @@
      (so a new version shows up on the next visit); bump VERSION when releasing to clear old caches
    - Google fonts: cached the first time they are used
    - the database (Supabase): always the network; the app has its own offline copy of the course and progress */
-const VERSION = 'ww-2026-12-22b';
+const VERSION = 'ww-2026-12-22c';
 const SHELL = [
   './',
   'index.html',

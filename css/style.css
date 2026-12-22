@@ -441,3 +441,4 @@ h1, h2, h3 { font-weight: 400 } .nat { font-family: var(--sans); font-weight: 70
   .heartpill { padding: 6px 9px }
   .stop .lring { inset: -7px; width: calc(100% + 14px); height: calc(100% + 14px) } .crownmark { top: -22px } .crownmark .gi { width: 24px; height: 24px }
 }
+.say.novoice{opacity:.45;filter:grayscale(1)}

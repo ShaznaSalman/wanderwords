@@ -9,9 +9,20 @@ function voiceFor(lang) {
   return list.find(v => v.name === want) || list.find(v => /natural|online|google/i.test(v.name)) || list[0] || null;
 }
 // pitch tells the two people in a conversation apart; onend fires when the line has been said
+// which browsers have which voices: Edge has every Wanderwords language (it needs the internet for most);
+// Chrome on Windows only about 19, Windows itself often only English
+const isEdge = /Edg\//.test(navigator.userAgent);
+const noVoiceTip = l => isEdge ? `No ${l.name} voice right now. Edge's voices need the internet: connect, then try again.`
+  : `This browser has no ${l.name} voice, so it stays silent. Open Wanderwords in Microsoft Edge to hear every language.`;
+const told = new Set();
 function speak(lang, text, slow = false, pitch = 1, onend = null) {
   if (!('speechSynthesis' in window)) return false;
   speechSynthesis.cancel();
+  // no voice for this language: say why once, rather than staying silent or reading it in an English accent
+  if (VOICES.length && !voiceFor(lang)) {
+    if (!told.has(lang)) { told.add(lang); toast(noVoiceTip(LANG(lang)), '', 'settings') }
+    if (onend) setTimeout(onend, 600); return false;
+  }
   const u = new SpeechSynthesisUtterance(text.replace(/…/g, ''));
   u.lang = LANG(lang).tts; const v = voiceFor(lang); if (v) u.voice = v;
   u.rate = slow ? 0.6 : S.settings.rate; u.pitch = pitch;
